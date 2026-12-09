@@ -109,4 +109,23 @@ reject private ranges (10/8, 172.16/12, 192.168/16, 127/8, 169.254/16, 100.64/10
 One `Scan` document holds everything (requirements, results, steps, thumbnails), because a scan is always read as a whole.
 `mongodb+srv://` URLs need a DNS **SRV** lookup to find the cluster hosts. See PROJECT_LOG P3 for the Windows DNS bug.
 
+## 16. Frontend: live updates with EventSource + useReducer (`frontend/src/lib/useScan.js`)
+- `new EventSource(url)` opens the SSE stream. `onmessage` receives each `data:` block. On network errors it
+  **reconnects automatically**, and because our server replays all events, we reset state in `onopen`.
+- **`useReducer`** suits "state that changes through many event types": each SSE event is an action, and the reducer is
+  a pure function (old state + event → new state). It's easy to test and reason about.
+- **One view model** (`viewOf`) for live and finished scans, so the same components render both.
+- **Vite env vars** must start with `VITE_` to reach the browser (`import.meta.env.VITE_API_URL`). They're baked in at build time,
+  so changing them on Vercel needs a redeploy.
+- **Tailwind 4:** `@import "tailwindcss";` in CSS + the `@tailwindcss/vite` plugin. No config file needed.
+
+## 17. UI polish techniques (`frontend/src/index.css`, `components/Mascot.jsx`)
+- **Glassmorphism:** semi-transparent white + `backdrop-filter: blur()` + a light border. It only looks good on a colourful background (our blobs).
+- **Animated gradient text:** a wide gradient as `background-image`, `background-clip: text`, transparent text colour, then animate `background-position`.
+- **SVG + framer-motion:** `<motion.g animate={{ y: [0,-5,0] }} transition={{ repeat: Infinity }}>` animates parts of an SVG.
+  `transformBox: 'fill-box'` makes rotate/scale use the shape's own centre.
+- **Reduced motion:** some people get dizzy from animation. The OS setting `prefers-reduced-motion` is honoured in CSS (`@media`) and in
+  framer-motion (`MotionConfig reducedMotion="user"`, `useReducedMotion()` for the count-up).
+- **Test UI with screenshots:** Playwright at 3 widths caught 3 layout bugs my eyes would have missed in a hurry.
+
 *(Docker: added in P5.)*

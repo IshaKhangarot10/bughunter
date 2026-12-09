@@ -181,3 +181,53 @@ Rate limiter: 6th request from the same IP → 429. End-to-end counter scan: 18 
 
 **Known limitation:** the SSRF check runs on the start URL and on links. A public site that *redirects* the browser to an internal
 address isn't blocked yet. Next step: `context.route('**')` checking each request's resolved IP.
+
+## Phase 4: React UI (Vite 8 + React 19 + Tailwind 4)
+**Built** (`frontend/`)
+| File | Role |
+|---|---|
+| `src/App.jsx` | page layout, server wake-up indicator (`useServerUp` pings `/api/health`), status/error banners |
+| `src/lib/useScan.js` | `useReducer` state machine: idle → submitting → queued → running → done/error; SSE handling; `loadExample()`; `viewOf()` merges live and finished data into one view |
+| `src/lib/api.js` | fetch wrappers; `VITE_API_URL` |
+| `src/lib/bugs.js` | `buildBugs(report)`: FAIL requirements + rule findings → bug cards (severity, steps to reproduce, template fix prompt; P6 replaces these with server-side ones) |
+| `components/ScanForm.jsx` | sample picker (from `/api/samples`), URL + prompt, "Hunt for bugs", **"View example report"** |
+| `components/Checklist.jsx` / `Timeline.jsx` / `BugCards.jsx` / `EvalResults.jsx` | the result panels; screenshot lightbox; copy-to-clipboard fix prompts |
+| `public/example-report.json` | a saved real scan (from `npm run export-example`) |
+| `src/data/eval-results.json` | eval summary bundled into the UI (from `npm run eval:export`) |
+
+**Decisions + WHY**
+- **The example report is a static file in the frontend** (`/example-report.json`), not an API call. A reviewer sees a complete real
+  result even if the free backend is asleep or Chromium crashes, which was the whole point of the fallback.
+- **Eval numbers are bundled at build time** for the same reason. v1 is labelled "blind, headline". v2 (later) is labelled
+  "after fixes, same 10 apps, so optimistic".
+- **On SSE (re)connect the state is reset**, because the server replays every event from the start, so a reconnect can't duplicate steps.
+- **The final report comes from `GET /api/scan/:id`**, not from the accumulated events: the database copy is the source of truth.
+- **Error UX:** network failure → "server may be waking up (~60 s)". 429 daily/IP limit → a button to open the example report.
+- **Mobile:** single column with the order form → results → eval; it auto-scrolls to results on phones.
+  Desktop: two columns with `grid-rows-[auto_1fr]` (without it, the tall results column stretched row 1 and pushed the eval box down).
+
+**Checked with Playwright** (desktop 1366 px + iPhone-size 390 px): example report loads, live cart scan (69 s: R3 Remove FAIL +
+uncaught TypeError), no console errors, no horizontal overflow on mobile.
+
+**Todo for P5:** the example report currently shows a `localhost` URL. Regenerate it from a scan on the deployed server.
+
+## P4.5: Visual redesign ("cute, classy, soft"), visual only
+No logic, API, state or behaviour changed. Same props/handlers. Only markup and classes changed, plus two display-only additions:
+`Timeline` got a `busy` prop (to show "agent thinking…"), and `App` derives a `mood` for the mascot from the existing state.
+
+- **Theme (`src/index.css`):** Tailwind 4 `@theme` tokens (lavender/peach/mint/coral colours; Fredoka display, Plus Jakarta Sans body,
+  JetBrains Mono for agent steps, loaded from Google Fonts) and custom utilities: `glass` (frosted card), `lift` (hover raise),
+  `shimmer` (light sweep on pill buttons), `gradient-text` (animated headline).
+- **Mascot (`components/Mascot.jsx`):** an original SVG ladybug detective ("Dot") animated with framer-motion. Moods: idle (bounce + blink),
+  searching (magnifier wiggle, eyes scanning), happy (^^ eyes, sparkles), surprised (O mouth, "!" marks).
+- **Motion:** timeline steps fade/slide in, bug cards stagger in, the copy button pops "✓ Copied!", eval numbers count up.
+- **Accessibility:** `MotionConfig reducedMotion="user"` + a CSS `prefers-reduced-motion` block, so all animations stop.
+  Checked: the stat shows "8/10" immediately with reduced motion. Text colours are dark on pastel (e.g. mint-800 on mint-100).
+- **Layout bugs found with Playwright screenshots and fixed:** pill buttons wrapped to two lines in the narrow column
+  (→ 2-column grid + `whitespace-nowrap`); "for?" orphaned on its own headline line (→ `text-balance`, slightly smaller);
+  the background ended after the first screen in long pages (→ gradient on `<html>` too, blobs stay `fixed`).
+  Verified at 1440 / 1024 / 390 px: buttons one line (48 px), no horizontal overflow, no console errors.
+
+**Backend issue noticed during screenshots (not fixed here; visual-only task):** one live scan failed with
+"LLM returned invalid JSON after 2 retries: Unexpected end of JSON input". Groq occasionally rejects gpt-oss output
+(`json_validate_failed`), and `callJson` retried the *same* provider 3 times. Proposed fix: on `bad_output`, fall through to the next provider.

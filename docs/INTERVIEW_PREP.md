@@ -62,6 +62,14 @@ SSRF guard (DNS-resolve and block private IP ranges, http/https only), 5 scans p
 one Chromium at a time, the agent only navigates within the app's origin, and fake data only. Gap I know about: redirects to internal IPs
 during browsing. The fix would be checking every request with `context.route`.
 
+### Q: What if the reviewer opens your demo and the free server is asleep?
+I planned for it. The UI pings `/api/health` and says it's waking up. "View example report" loads a saved real scan
+from a static file on Vercel, and the eval numbers are bundled into the build, so the page is useful with no backend at all.
+
+### Q: How does the UI stay consistent if the SSE connection drops?
+EventSource reconnects automatically. The server keeps an event log per scan and replays it, and the client resets its state on each `open`,
+so nothing is duplicated. When the `done` event arrives, the final report is fetched from the API, because the database is the source of truth.
+
 ### Q: Limitations (be honest)
 - Only the top-level page: iframes, canvas apps and shadow DOM aren't fully observed.
 - Visual bugs (layout, colours) are mostly invisible to a text observation. Crossed-out text is the one special case.

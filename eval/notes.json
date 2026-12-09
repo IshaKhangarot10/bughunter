@@ -1,0 +1,5 @@
+{
+  "v1": {
+    "missedWhy": "Both misses were bugs in the agent code, not the model. Calculator: the before/after text diff used sets, so a \"7\" appearing on the display was invisible (a \"7\" button already existed). That also caused the one false alarm. Counter: the stuck-detector stopped the agent after three \"+\" clicks that were making progress, so Reset was never pressed. Both fixed afterwards."
+  }
+}

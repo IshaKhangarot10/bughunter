@@ -12,7 +12,8 @@
     "models": "node src/cli/list-models.js",
     "agent": "node src/cli/agent-cli.js",
     "postinstall": "playwright install chromium",
-    "eval": "node ../eval/run-eval.js"
+    "eval": "node ../eval/run-eval.js",
+    "export-example": "node src/cli/export-example.js"
   },
   "dependencies": {
     "@google/genai": "^3.8.0",

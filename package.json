@@ -5,6 +5,7 @@
   "scripts": {
     "models": "npm --prefix backend run models",
     "agent": "npm --prefix backend run agent --",
-    "eval": "node eval/run-eval.js"
+    "eval": "node eval/run-eval.js",
+    "eval:export": "node eval/export-ui.js"
   }
 }
