@@ -1,0 +1,39 @@
+{
+  "_matching_rules": {
+    "written_before_first_run": "2026-12-10",
+    "caught": "An app's planted bug is CAUGHT if at least one finding matches one of its signals.",
+    "requirement_signal": "Matches a requirement with verdict FAIL whose title+verify+evidence text contains at least one keyword from EVERY keyword group (case-insensitive substring).",
+    "rule_signal": "Matches a rule finding with the same rule id whose detail contains at least one of the keywords (if keywords are given).",
+    "false_alarm": "Any FAIL requirement or rule finding that matches none of the app's signals. COULD_NOT_TEST is reported separately and is not a false alarm.",
+    "never_tune": "This file must not be edited after seeing results."
+  },
+  "apps": [
+    { "app": "todo", "bug": "Remaining-tasks counter does not update when a task is marked complete.",
+      "signals": [ { "type": "requirement", "keywords": [["remaining", "counter", "count"], ["complete", "check", "done", "mark"]] } ] },
+    { "app": "login", "bug": "Wrong password shows no error message (field is just cleared).",
+      "signals": [ { "type": "requirement", "keywords": [["invalid", "error", "wrong", "incorrect"]] } ] },
+    { "app": "calculator", "bug": "The × button adds instead of multiplying.",
+      "signals": [ { "type": "requirement", "keywords": [["×", "multipl", "times", "*"]] } ] },
+    { "app": "cart", "bug": "Remove button throws an uncaught TypeError and the item stays in the cart.",
+      "signals": [ { "type": "rule", "rule": "page_error", "keywords": ["sku", "TypeError", "undefined"] },
+                   { "type": "requirement", "keywords": [["remov"]] } ] },
+    { "app": "signup", "bug": "Password minimum length (8 characters) is not enforced.",
+      "signals": [ { "type": "requirement", "keywords": [["password"], ["8", "eight", "length", "short", "characters", "minimum"]] } ] },
+    { "app": "gallery", "bug": "The 'Sunset' image file is missing (broken image, 404).",
+      "signals": [ { "type": "rule", "rule": "broken_image", "keywords": ["sunset"] },
+                   { "type": "rule", "rule": "http_error", "keywords": ["sunset"] },
+                   { "type": "requirement", "keywords": [["sunset", "image", "broken"]] } ] },
+    { "app": "search", "bug": "Search is case-sensitive (lowercase 'tolkien' finds nothing).",
+      "signals": [ { "type": "requirement", "keywords": [["case", "lowercase", "tolkien", "search"]] } ] },
+    { "app": "counter", "bug": "Reset sets the count to undefined (shows 'Count: undefined').",
+      "signals": [ { "type": "rule", "rule": "bad_text", "keywords": ["undefined", "NaN"] },
+                   { "type": "requirement", "keywords": [["reset"]] } ] },
+    { "app": "contact", "bug": "Form posts to a missing endpoint (404), so the message is never sent and no confirmation appears.",
+      "signals": [ { "type": "rule", "rule": "http_error", "keywords": ["send-message"] },
+                   { "type": "requirement", "keywords": [["submit", "send", "thanks", "confirmation", "sent"]] } ] },
+    { "app": "nav", "bug": "Pricing nav link points to pricing.htm, which does not exist (dead link, 404).",
+      "signals": [ { "type": "rule", "rule": "dead_link", "keywords": ["pricing"] },
+                   { "type": "rule", "rule": "http_error", "keywords": ["pricing"] },
+                   { "type": "requirement", "keywords": [["pricing"]] } ] }
+  ]
+}

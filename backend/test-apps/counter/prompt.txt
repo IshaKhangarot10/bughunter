@@ -1,0 +1,1 @@
+Build a counter app showing "Count: 0" with three buttons: "+" adds 1, "−" subtracts 1, and "Reset" sets the count back to 0. The count must never go below 0 (pressing − at 0 keeps it at 0).

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calculator</title><style>body{font-family:system-ui,sans-serif;background:#f4f4f7;display:flex;justify-content:center;padding:32px 12px;margin:0}.card{background:#fff;border-radius:10px;padding:24px;width:100%;max-width:480px;box-shadow:0 2px 10px rgba(0,0,0,.08)}button{padding:8px 12px;border:0;border-radius:6px;background:#4f46e5;color:#fff;cursor:pointer}input,select,textarea{padding:8px 10px;border:1px solid #ccc;border-radius:6px;font:inherit;box-sizing:border-box}label{display:block;margin:10px 0 4px;font-weight:600}.err{color:#dc2626;font-size:14px;min-height:18px}.ok{color:#16a34a}
+#display{font-size:32px;text-align:right;background:#111;color:#0f0;padding:12px;border-radius:6px;margin-bottom:12px;min-height:40px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{font-size:20px;padding:14px}</style></head>
+<body><div class="card" style="max-width:320px"><h1>Calculator</h1>
+<div id="display" aria-label="Display" role="status">0</div>
+<div class="grid" id="keys"></div></div>
+<script>
+  const keys = ['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C'];
+  const display = document.getElementById('display');
+  let current = '0', stored = null, op = null, fresh = false;
+  function show(v) { display.textContent = v; }
+  function compute(a, b, o) {
+    if (o === '+') return a + b;
+    if (o === '−') return a - b;
+    if (o === '×') return a + b;
+    if (o === '÷') return b === 0 ? 'Error' : a / b;
+  }
+  function press(k) {
+    if (/[0-9]/.test(k)) { current = (current === '0' || fresh) ? k : current + k; fresh = false; }
+    else if (k === '.') { if (fresh) { current = '0'; fresh = false; } if (!current.includes('.')) current += '.'; }
+    else if (k === 'C') { current = '0'; stored = null; op = null; }
+    else if (k === '=') {
+      if (op !== null) { const r = compute(stored, parseFloat(current), op); current = String(typeof r === 'number' ? +r.toFixed(10) : r); op = null; stored = null; fresh = true; }
+    } else { stored = parseFloat(current); op = k; fresh = true; }
+    show(current);
+  }
+  for (const k of keys) { const b = document.createElement('button'); b.textContent = k; b.addEventListener('click', () => press(k)); document.getElementById('keys').append(b); }
+</script></body></html>

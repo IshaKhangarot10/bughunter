@@ -1,0 +1,224 @@
+{
+  "url": "http://127.0.0.1:61688/test-apps/search/",
+  "prompt": "Build a book search page listing 12 books (title and author). A search box filters the list as you type, matching the title or the author, and the search must be case-insensitive (typing \"tolkien\" finds J.R.R. Tolkien). Show \"Showing X of 12 books\" and, when nothing matches, \"No books found\".",
+  "status": "done",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Display initial book list",
+      "verify": "On page load, verify that 12 books with titles and authors are displayed"
+    },
+    {
+      "id": "R2",
+      "title": "Case-insensitive search matches title",
+      "verify": "Type a partial title (e.g., \"hobbit\") into the search box and verify that only books whose titles contain that text, regardless of case, are shown"
+    },
+    {
+      "id": "R3",
+      "title": "Case-insensitive search matches author",
+      "verify": "Type an author name in lower case (e.g., \"tolkien\") and verify that books by that author appear regardless of case"
+    },
+    {
+      "id": "R4",
+      "title": "Result count display",
+      "verify": "After typing a search term, check that the text \"Showing X of 12 books\" updates to reflect the number of visible books"
+    },
+    {
+      "id": "R5",
+      "title": "No matches message",
+      "verify": "Enter a string that matches no book and verify that the list is hidden and the message \"No books found\" is displayed"
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "title": "Display initial book list",
+      "verify": "On page load, verify that 12 books with titles and authors are displayed",
+      "verdict": "PASS",
+      "evidence": "Showing 12 of 12 books; list includes The Hobbit — J.R.R. Tolkien, Dune — Frank Herbert, Pride and Prejudice — Jane Austen, 1984 — George Orwell, Animal Farm — George Orwell, Emma — Jane Austen, The Silmarillion — J.R.R. Tolkien, Brave New World — Aldous Huxley, Moby Dick — Herman Melville, Hamlet — William Shakespeare, Macbeth — William Shakespeare, Frankenstein — Mary Shelley",
+      "steps": [
+        {
+          "n": 1,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "On page load the page shows 'Showing 12 of 12 books' and lists 12 titles with authors",
+          "expectation": "12 books displayed",
+          "verdict": "PASS",
+          "evidence": "Showing 12 of 12 books; list includes The Hobbit — J.R.R. Tolkien, Dune — Frank Herbert, Pride and Prejudice — Jane Austen, 1984 — George Orwell, Animal Farm — George Orwell, Emma — Jane Austen, The Silmarillion — J.R.R. Tolkien, Brave New World — Aldous Huxley, Moby Dick — Herman Melville, Hamlet — William Shakespeare, Macbeth — William Shakespeare, Frankenstein — Mary Shelley",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 1401,
+      "stopReason": "done"
+    },
+    {
+      "id": "R2",
+      "title": "Case-insensitive search matches title",
+      "verify": "Type a partial title (e.g., \"hobbit\") into the search box and verify that only books whose titles contain that text, regardless of case, are shown",
+      "verdict": "FAIL",
+      "evidence": "After typing 'hobbit' the page shows 'No books found' and previously visible book list disappears",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "hobbit",
+          "reason": "Enter partial title to filter books",
+          "expectation": "Only books with titles containing 'hobbit' (case-insensitive) are displayed, e.g., 'The Hobbit'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"No books found\" | text disappeared: \"Showing 12 of 12 books\", \"The Hobbit — J.R.R. Tolkien\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\" | elements now: textbox(search) \"Search books\" value=\"hobbit\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|hobbit",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Typed partial title 'hobbit' but no matching books displayed, contradicting requirement",
+          "expectation": "Books with titles containing 'hobbit' should appear, e.g., 'The Hobbit'",
+          "verdict": "FAIL",
+          "evidence": "After typing 'hobbit' the page shows 'No books found' and previously visible book list disappears",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 3316,
+      "stopReason": "done"
+    },
+    {
+      "id": "R3",
+      "title": "Case-insensitive search matches author",
+      "verify": "Type an author name in lower case (e.g., \"tolkien\") and verify that books by that author appear regardless of case",
+      "verdict": "FAIL",
+      "evidence": "After typing 'tolkien' in the search box, the page shows 'No books found'. Before the search, 'The Hobbit — J.R.R. Tolkien' was listed among 12 books. The lowercase author search did not return any results.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "tolkien",
+          "reason": "Type author name in lower case to test case-insensitive search",
+          "expectation": "Books by J.R.R. Tolkien should appear in results",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"No books found\" | text disappeared: \"Showing 12 of 12 books\", \"The Hobbit — J.R.R. Tolkien\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\" | elements now: textbox(search) \"Search books\" value=\"tolkien\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|tolkien",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Typing 'tolkien' (lowercase) in the search box resulted in 'No books found', even though 'The Hobbit — J.R.R. Tolkien' was visible before the search. The case-insensitive search requirement is not met.",
+          "expectation": "Books by J.R.R. Tolkien should appear when searching 'tolkien' in lowercase",
+          "verdict": "FAIL",
+          "evidence": "After typing 'tolkien' in the search box, the page shows 'No books found'. Before the search, 'The Hobbit — J.R.R. Tolkien' was listed among 12 books. The lowercase author search did not return any results.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 3588,
+      "stopReason": "done"
+    },
+    {
+      "id": "R4",
+      "title": "Result count display",
+      "verify": "After typing a search term, check that the text \"Showing X of 12 books\" updates to reflect the number of visible books",
+      "verdict": "PASS",
+      "evidence": "After typing 'Tolkien', the page shows 'Showing 2 of 12 books' with only 'The Hobbit — J.R.R. Tolkien' and 'The Silmarillion — J.R.R. Tolkien' listed, confirming the counter updated correctly.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Tolkien",
+          "reason": "Type a search term to filter books and check if the 'Showing X of 12 books' text updates",
+          "expectation": "The visible text should change to 'Showing 2 of 12 books' (The Hobbit and The Silmarillion are by Tolkien)",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Showing 2 of 12 books\" | text disappeared: \"Showing 12 of 12 books\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\", \"Emma — Jane Austen\" | elements now: textbox(search) \"Search books\" value=\"Tolkien\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|Tolkien",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The search term 'Tolkien' was typed and the visible text updated from 'Showing 12 of 12 books' to 'Showing 2 of 12 books', correctly reflecting the 2 visible books (The Hobbit and The Silmarillion).",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After typing 'Tolkien', the page shows 'Showing 2 of 12 books' with only 'The Hobbit — J.R.R. Tolkien' and 'The Silmarillion — J.R.R. Tolkien' listed, confirming the counter updated correctly.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 2646,
+      "stopReason": "done"
+    },
+    {
+      "id": "R5",
+      "title": "No matches message",
+      "verify": "Enter a string that matches no book and verify that the list is hidden and the message \"No books found\" is displayed",
+      "verdict": "PASS",
+      "evidence": "After typing 'zzzznotfoundzzzz', the visible text shows 'No books found' and the previous book list (e.g., 'The Hobbit — J.R.R. Tolkien', 'Dune — Frank Herbert') is no longer present.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "zzzznotfoundzzzz",
+          "reason": "Enter a string that matches no book to test the no-results behavior",
+          "expectation": "The book list should be hidden and a 'No books found' message should be displayed",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"No books found\" | text disappeared: \"Showing 12 of 12 books\", \"The Hobbit — J.R.R. Tolkien\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\" | elements now: textbox(search) \"Search books\" value=\"zzzznotfoundzzzz\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|zzzznotfoundzzzz",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The search for a non-matching string 'zzzznotfoundzzzz' resulted in the book list being hidden and the message 'No books found' being displayed, which matches the requirement.",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After typing 'zzzznotfoundzzzz', the visible text shows 'No books found' and the previous book list (e.g., 'The Hobbit — J.R.R. Tolkien', 'Dune — Frank Herbert') is no longer present.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 2038,
+      "stopReason": "done"
+    }
+  ],
+  "ruleFindings": [],
+  "error": null,
+  "durationMs": 17794,
+  "llm": {
+    "calls": 10,
+    "tokens": 7554,
+    "retriesBadJson": 0,
+    "fallbacks": 0,
+    "pacingWaitMs": 3119,
+    "byProvider": {
+      "groq:openai/gpt-oss-120b": 4,
+      "groq:qwen/qwen3.8-27b": 6
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Build a mini shop page with three products (Notebook $5, Pen $2, Backpack $30), each with an "Add to cart" button. The cart shows each item with its quantity, a "Remove" button per item, and the total price. Adding the same product twice increases its quantity. Removing an item updates the total.

@@ -1,0 +1,1 @@
+Build a login page. Show the demo account on the page (email demo@example.com, password password123). Logging in with the correct email and password shows "Welcome, Demo User" and a Logout button. A wrong email or password must show the error message "Invalid email or password". If either field is empty, show "Please fill in both fields". Logout returns to the login form.

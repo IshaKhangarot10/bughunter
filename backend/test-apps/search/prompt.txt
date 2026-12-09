@@ -1,0 +1,1 @@
+Build a book search page listing 12 books (title and author). A search box filters the list as you type, matching the title or the author, and the search must be case-insensitive (typing "tolkien" finds J.R.R. Tolkien). Show "Showing X of 12 books" and, when nothing matches, "No books found".

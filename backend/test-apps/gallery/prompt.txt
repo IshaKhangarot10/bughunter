@@ -1,0 +1,1 @@
+Build a photo gallery that shows six images in a responsive grid, each with a caption (Mountains, Lake, Forest, Sunset, Desert, City). Clicking an image opens it larger in a lightbox overlay with its caption and a Close button. Close hides the lightbox.

@@ -1,0 +1,309 @@
+{
+  "summary": {
+    "date": "2026-12-09T21:36:02.654Z",
+    "appsPlanned": 10,
+    "appsScored": 10,
+    "caught": 8,
+    "missed": 2,
+    "falseAlarms": 1,
+    "avgSeconds": 56.1,
+    "llmCalls": 158,
+    "llmTokens": 115896,
+    "providers": {
+      "groq:openai/gpt-oss-120b": 77,
+      "groq:qwen/qwen3.8-27b": 79
+    },
+    "stoppedBecause": null,
+    "settings": {
+      "maxRequirements": 6,
+      "maxSteps": 8,
+      "scanTimeoutS": 240,
+      "chain": [
+        "groq:openai/gpt-oss-120b",
+        "groq:qwen/qwen3.8-27b",
+        "gemini:gemini-3.5-flash"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "app": "todo",
+      "bug": "Remaining-tasks counter does not update when a task is marked complete.",
+      "caught": true,
+      "caughtBy": [
+        "agent"
+      ],
+      "matched": [
+        "R5 \"Remaining counter\""
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [],
+      "seconds": 18.259,
+      "llm": {
+        "calls": 14,
+        "tokens": 10650,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 0,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 8,
+          "groq:qwen/qwen3.8-27b": 6
+        }
+      },
+      "verdicts": "R1:PASS R2:PASS R3:PASS R4:PASS R5:FAIL"
+    },
+    {
+      "app": "login",
+      "bug": "Wrong password shows no error message (field is just cleared).",
+      "caught": true,
+      "caughtBy": [
+        "agent"
+      ],
+      "matched": [
+        "R3 \"Invalid credentials error\""
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [],
+      "seconds": 59.659,
+      "llm": {
+        "calls": 18,
+        "tokens": 11949,
+        "retriesBadJson": 0,
+        "fallbacks": 1,
+        "pacingWaitMs": 40733,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 9,
+          "groq:qwen/qwen3.8-27b": 8
+        }
+      },
+      "verdicts": "R1:PASS R2:PASS R3:FAIL R4:PASS R5:PASS"
+    },
+    {
+      "app": "calculator",
+      "bug": "The × button adds instead of multiplying.",
+      "caught": false,
+      "caughtBy": [],
+      "matched": [],
+      "falseAlarms": [
+        "R1 \"Digit and Decimal Input\": Clicking button '7' produced no visible change in the display"
+      ],
+      "couldNotTest": [
+        "R3 \"Division by Zero Error\": After clicking '1', '÷', '0', and '=', the display did not show '1 ÷ 0' or 'Error'; instead, the tex"
+      ],
+      "seconds": 114.7,
+      "llm": {
+        "calls": 23,
+        "tokens": 18484,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 89917,
+        "byProvider": {
+          "groq:qwen/qwen3.8-27b": 12,
+          "groq:openai/gpt-oss-120b": 11
+        }
+      },
+      "verdicts": "R1:FAIL R2:PASS R3:COULD_NOT_TEST R4:PASS"
+    },
+    {
+      "app": "cart",
+      "bug": "Remove button throws an uncaught TypeError and the item stays in the cart.",
+      "caught": true,
+      "caughtBy": [
+        "rule:page_error"
+      ],
+      "matched": [
+        "rule:page_error"
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [
+        "R3 \"Remove product from cart\": pageerror: Cannot read properties of undefined (reading 'toLowerCase')",
+        "R5 \"Cart updates after removal\": pageerror: Cannot read properties of undefined (reading 'toLowerCase') on clicking Remove Notebook a"
+      ],
+      "seconds": 64.611,
+      "llm": {
+        "calls": 18,
+        "tokens": 13682,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 42697,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 9,
+          "groq:qwen/qwen3.8-27b": 9
+        }
+      },
+      "verdicts": "R1:PASS R2:PASS R3:COULD_NOT_TEST R4:PASS R5:COULD_NOT_TEST"
+    },
+    {
+      "app": "signup",
+      "bug": "Password minimum length (8 characters) is not enforced.",
+      "caught": true,
+      "caughtBy": [
+        "agent"
+      ],
+      "matched": [
+        "R3 \"Password length validation\""
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [],
+      "seconds": 67.24,
+      "llm": {
+        "calls": 20,
+        "tokens": 14501,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 45637,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 11,
+          "groq:qwen/qwen3.8-27b": 9
+        }
+      },
+      "verdicts": "R1:PASS R2:PASS R3:FAIL R4:PASS"
+    },
+    {
+      "app": "gallery",
+      "bug": "The 'Sunset' image file is missing (broken image, 404).",
+      "caught": true,
+      "caughtBy": [
+        "agent",
+        "rule:broken_image",
+        "rule:http_error"
+      ],
+      "matched": [
+        "R1 \"Display grid of images\"",
+        "R5 \"Caption matches image\"",
+        "rule:broken_image",
+        "rule:http_error"
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [],
+      "seconds": 54.934,
+      "llm": {
+        "calls": 13,
+        "tokens": 9899,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 35295,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 5,
+          "groq:qwen/qwen3.8-27b": 8
+        }
+      },
+      "verdicts": "R1:FAIL R2:PASS R3:PASS R4:PASS R5:FAIL"
+    },
+    {
+      "app": "search",
+      "bug": "Search is case-sensitive (lowercase 'tolkien' finds nothing).",
+      "caught": true,
+      "caughtBy": [
+        "agent"
+      ],
+      "matched": [
+        "R2 \"Case-insensitive search matches title\"",
+        "R3 \"Case-insensitive search matches author\""
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [],
+      "seconds": 17.794,
+      "llm": {
+        "calls": 10,
+        "tokens": 7554,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 3119,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 4,
+          "groq:qwen/qwen3.8-27b": 6
+        }
+      },
+      "verdicts": "R1:PASS R2:FAIL R3:FAIL R4:PASS R5:PASS"
+    },
+    {
+      "app": "counter",
+      "bug": "Reset sets the count to undefined (shows 'Count: undefined').",
+      "caught": false,
+      "caughtBy": [],
+      "matched": [],
+      "falseAlarms": [],
+      "couldNotTest": [
+        "R5 \"Reset Functionality\": Agent repeated the same action 3 times (click|2|null) without progress."
+      ],
+      "seconds": 54.011,
+      "llm": {
+        "calls": 14,
+        "tokens": 8573,
+        "retriesBadJson": 0,
+        "fallbacks": 1,
+        "pacingWaitMs": 37476,
+        "byProvider": {
+          "groq:qwen/qwen3.8-27b": 4,
+          "groq:openai/gpt-oss-120b": 9
+        }
+      },
+      "verdicts": "R1:PASS R2:PASS R3:PASS R4:PASS R5:COULD_NOT_TEST"
+    },
+    {
+      "app": "contact",
+      "bug": "Form posts to a missing endpoint (404), so the message is never sent and no confirmation appears.",
+      "caught": true,
+      "caughtBy": [
+        "agent",
+        "rule:http_error"
+      ],
+      "matched": [
+        "R2 \"Successful submission\"",
+        "rule:http_error"
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [
+        "R4 \"Message field accepts multiline input\": After clicking Send message, error text 'Sorry, your message could not be sent. Please try again lat"
+      ],
+      "seconds": 60.735,
+      "llm": {
+        "calls": 16,
+        "tokens": 11779,
+        "retriesBadJson": 0,
+        "fallbacks": 0,
+        "pacingWaitMs": 41097,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 8,
+          "groq:qwen/qwen3.8-27b": 8
+        }
+      },
+      "verdicts": "R1:PASS R2:FAIL R3:PASS R4:COULD_NOT_TEST"
+    },
+    {
+      "app": "nav",
+      "bug": "Pricing nav link points to pricing.htm, which does not exist (dead link, 404).",
+      "caught": true,
+      "caughtBy": [
+        "agent",
+        "rule:dead_link",
+        "rule:http_error"
+      ],
+      "matched": [
+        "R4 \"Pricing plans listed\"",
+        "R5 \"Navigation loads correct content\"",
+        "rule:dead_link",
+        "rule:http_error"
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [
+        "R2 \"Current page highlighted\": Visible text only shows 'Home About Pricing Contact' with no styling cues; interactive elements are ",
+        "R3 \"Page heading displayed\": Agent error: LLM returned invalid JSON after 2 retries: [\n  {\n    \"code\": \"custom\",\n    \"path\": [],\n"
+      ],
+      "seconds": 48.906,
+      "llm": {
+        "calls": 12,
+        "tokens": 8825,
+        "retriesBadJson": 3,
+        "fallbacks": 0,
+        "pacingWaitMs": 30052,
+        "byProvider": {
+          "groq:openai/gpt-oss-120b": 3,
+          "groq:qwen/qwen3.8-27b": 9
+        }
+      },
+      "verdicts": "R1:PASS R2:COULD_NOT_TEST R3:COULD_NOT_TEST R4:FAIL R5:FAIL"
+    }
+  ]
+}

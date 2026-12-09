@@ -1,0 +1,1 @@
+Build a small company website with four pages: Home, About, Pricing and Contact. Every page has the same top navigation bar with links to all four pages, and the current page's link is highlighted. Each page has its own heading. The Pricing page lists three plans: Free, Pro ($12/month) and Team ($40/month).

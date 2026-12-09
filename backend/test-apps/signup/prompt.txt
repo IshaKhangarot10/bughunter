@@ -1,0 +1,1 @@
+Build a signup form with Name, Email and Password fields and a "Create account" button. Validation: name is required; email must be a valid address (contains @ and a dot); password must be at least 8 characters. Show an error message under each invalid field. When everything is valid, hide the form and show "Account created for <name>!".

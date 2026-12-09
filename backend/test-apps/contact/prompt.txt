@@ -1,0 +1,1 @@
+Build a contact form with Name, Email and Message fields and a "Send message" button. All fields are required (show "Please fill in all fields" otherwise). On submit, send the message to the server and then show the confirmation "Thanks! We'll be in touch." and clear the form.

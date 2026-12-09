@@ -1,0 +1,349 @@
+{
+  "url": "http://127.0.0.1:61688/test-apps/signup/",
+  "prompt": "Build a signup form with Name, Email and Password fields and a \"Create account\" button. Validation: name is required; email must be a valid address (contains @ and a dot); password must be at least 8 characters. Show an error message under each invalid field. When everything is valid, hide the form and show \"Account created for <name>!\".",
+  "status": "done",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Name required validation",
+      "verify": "Leave the Name field empty, fill valid Email and Password, click Create account and verify an error message appears under the Name field"
+    },
+    {
+      "id": "R2",
+      "title": "Email format validation",
+      "verify": "Enter a valid Name and Password, type an email without '@' or '.' (e.g., 'userexamplecom'), click Create account and verify an error message appears under the Email field"
+    },
+    {
+      "id": "R3",
+      "title": "Password length validation",
+      "verify": "Enter a valid Name and Email, type a password shorter than 8 characters, click Create account and verify an error message appears under the Password field"
+    },
+    {
+      "id": "R4",
+      "title": "Successful signup flow",
+      "verify": "Enter a valid Name, a correctly formatted Email, and a password of at least 8 characters, click Create account and verify the form disappears and the message \"Account created for <Name>!\" is displayed"
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "title": "Name required validation",
+      "verify": "Leave the Name field empty, fill valid Email and Password, click Create account and verify an error message appears under the Name field",
+      "verdict": "PASS",
+      "evidence": "After clicking 'Create account' with an empty Name field, the visible text now includes 'Name is required' directly under the Name field, confirming the validation error appears as required.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 2,
+          "text": "test@example.com",
+          "reason": "fill valid email",
+          "expectation": "email field contains the entered email",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(email) \"Email\" value=\"test@example.com\" | elements gone: textbox(email) \"Email\"",
+          "ok": true,
+          "sig": "type|2|test@example.com",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 3,
+          "text": "Test1234!",
+          "reason": "fill valid password",
+          "expectation": "Password field contains the entered password",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(password) \"Password\" value=\"Test1234!\" | elements gone: textbox(password) \"Password\"",
+          "ok": true,
+          "sig": "type|3|Test1234!",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 3,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Click Create account with Name empty to trigger validation",
+          "expectation": "An error message appears under the Name field",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Name is required\"",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 4,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The requirement is verified: Name field was left empty, valid Email and Password were entered, clicking Create account produced the error message 'Name is required' under the Name field.",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After clicking 'Create account' with an empty Name field, the visible text now includes 'Name is required' directly under the Name field, confirming the validation error appears as required.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 3182,
+      "stopReason": "done"
+    },
+    {
+      "id": "R2",
+      "title": "Email format validation",
+      "verify": "Enter a valid Name and Password, type an email without '@' or '.' (e.g., 'userexamplecom'), click Create account and verify an error message appears under the Email field",
+      "verdict": "PASS",
+      "evidence": "After clicking 'Create account' with Name='Test User', Email='userexamplecom', Password='Test1234!', the visible text includes 'Please enter a valid email address' under the Email field.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Test User",
+          "reason": "Enter valid name",
+          "expectation": "Name field contains 'Test User'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"Name\" value=\"Test User\" | elements gone: textbox(text) \"Name\"",
+          "ok": true,
+          "sig": "type|1|Test User",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 2,
+          "text": "userexamplecom",
+          "reason": "Enter an email without '@' or '.' to trigger validation error",
+          "expectation": "Email field contains 'userexamplecom'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(email) \"Email\" value=\"userexamplecom\" | elements gone: textbox(email) \"Email\"",
+          "ok": true,
+          "sig": "type|2|userexamplecom",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 3,
+          "action": "type",
+          "target": 3,
+          "text": "Test1234!",
+          "reason": "Enter a valid password to satisfy the form requirements before submitting.",
+          "expectation": "Password field contains 'Test1234!'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(password) \"Password\" value=\"Test1234!\" | elements gone: textbox(password) \"Password\"",
+          "ok": true,
+          "sig": "type|3|Test1234!",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 4,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Click Create account to submit the form with an invalid email (no @ or .)",
+          "expectation": "An error message appears under the Email field indicating invalid email format",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Please enter a valid email address\"",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 5,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The error message 'Please enter a valid email address' appeared under the Email field after clicking Create account with an invalid email (no '@' or '.'). This matches the requirement.",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After clicking 'Create account' with Name='Test User', Email='userexamplecom', Password='Test1234!', the visible text includes 'Please enter a valid email address' under the Email field.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 4563,
+      "stopReason": "done"
+    },
+    {
+      "id": "R3",
+      "title": "Password length validation",
+      "verify": "Enter a valid Name and Email, type a password shorter than 8 characters, click Create account and verify an error message appears under the Password field",
+      "verdict": "FAIL",
+      "evidence": "Account created for Test User! message displayed instead of password error",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Test User",
+          "reason": "Enter a valid name to test the signup form",
+          "expectation": "Name field shows 'Test User'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"Name\" value=\"Test User\" | elements gone: textbox(text) \"Name\"",
+          "ok": true,
+          "sig": "type|1|Test User",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 2,
+          "text": "test@example.com",
+          "reason": "Fill the Email field with a valid test email",
+          "expectation": "Email field shows 'test@example.com'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(email) \"Email\" value=\"test@example.com\" | elements gone: textbox(email) \"Email\"",
+          "ok": true,
+          "sig": "type|2|test@example.com",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 3,
+          "action": "type",
+          "target": 3,
+          "text": "short",
+          "reason": "Enter a password shorter than 8 characters to trigger validation error",
+          "expectation": "Password field shows 'short'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(password) \"Password\" value=\"short\" | elements gone: textbox(password) \"Password\"",
+          "ok": true,
+          "sig": "type|3|short",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 4,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Submit form with short password to trigger validation",
+          "expectation": "Error message appears under Password field",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Account created for Test User!\" | text disappeared: \"Name\", \"Email\", \"Password\", \"Create account\" | elements gone: textbox(text) \"Name\" value=\"Test User\"; textbox(email) \"Email\" value=\"test@example.com\"; textbox(password) \"Password\" value=\"short\"; button \"Create account\"",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 5,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Clicked Create account with short password expecting error under Password field",
+          "expectation": "Error message under Password field",
+          "verdict": "FAIL",
+          "evidence": "Account created for Test User! message displayed instead of password error",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 44252,
+      "stopReason": "done"
+    },
+    {
+      "id": "R4",
+      "title": "Successful signup flow",
+      "verify": "Enter a valid Name, a correctly formatted Email, and a password of at least 8 characters, click Create account and verify the form disappears and the message \"Account created for <Name>!\" is displayed",
+      "verdict": "PASS",
+      "evidence": "Form fields and button removed; message 'Account created for Test User!' visible",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Test User",
+          "reason": "Enter valid name",
+          "expectation": "Name field contains 'Test User'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"Name\" value=\"Test User\" | elements gone: textbox(text) \"Name\"",
+          "ok": true,
+          "sig": "type|1|Test User",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 2,
+          "text": "test@example.com",
+          "reason": "Enter a valid email",
+          "expectation": "Email field contains 'test@example.com'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(email) \"Email\" value=\"test@example.com\" | elements gone: textbox(email) \"Email\"",
+          "ok": true,
+          "sig": "type|2|test@example.com",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 3,
+          "action": "type",
+          "target": 3,
+          "text": "Test1234!",
+          "reason": "Enter valid password meeting length requirement",
+          "expectation": "Password field contains 'Test1234!'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(password) \"Password\" value=\"Test1234!\" | elements gone: textbox(password) \"Password\"",
+          "ok": true,
+          "sig": "type|3|Test1234!",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 4,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Submit valid signup data",
+          "expectation": "Form disappears and message 'Account created for Test User!' appears",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Account created for Test User!\" | text disappeared: \"Name\", \"Email\", \"Password\", \"Create account\" | elements gone: textbox(text) \"Name\" value=\"Test User\"; textbox(email) \"Email\" value=\"test@example.com\"; textbox(password) \"Password\" value=\"Test1234!\"; button \"Create account\"",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 5,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Form disappeared and success message displayed after valid input and submit",
+          "expectation": "Form disappears and shows 'Account created for Test User!'",
+          "verdict": "PASS",
+          "evidence": "Form fields and button removed; message 'Account created for Test User!' visible",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 10523,
+      "stopReason": "done"
+    }
+  ],
+  "ruleFindings": [],
+  "error": null,
+  "durationMs": 67240,
+  "llm": {
+    "calls": 20,
+    "tokens": 14501,
+    "retriesBadJson": 0,
+    "fallbacks": 0,
+    "pacingWaitMs": 45637,
+    "byProvider": {
+      "groq:openai/gpt-oss-120b": 11,
+      "groq:qwen/qwen3.8-27b": 9
+    }
+  }
+}

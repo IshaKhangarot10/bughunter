@@ -1,0 +1,1 @@
+Build a calculator with buttons for digits 0-9, a decimal point, the operators + − × ÷, an equals button and a C (clear) button. The display shows the number being typed and the result after pressing =. Dividing by zero shows "Error". C resets the display to 0.

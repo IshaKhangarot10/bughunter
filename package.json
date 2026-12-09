@@ -1,0 +1,10 @@
+{
+  "name": "bughunter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "models": "npm --prefix backend run models",
+    "agent": "npm --prefix backend run agent --",
+    "eval": "node eval/run-eval.js"
+  }
+}

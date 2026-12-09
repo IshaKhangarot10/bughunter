@@ -1,0 +1,1 @@
+Build a simple todo app. Users can add a task by typing in a box and pressing an "Add" button. Each task shows a checkbox to mark it complete (completed tasks appear crossed out) and a "Delete" button to remove it. Show a counter of how many tasks are still remaining. Empty tasks should not be added.

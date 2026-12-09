@@ -1,0 +1,26 @@
+{
+  "name": "bughunter-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "models": "node src/cli/list-models.js",
+    "agent": "node src/cli/agent-cli.js",
+    "postinstall": "playwright install chromium",
+    "eval": "node ../eval/run-eval.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.8.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.3",
+    "playwright": "^1.65.2",
+    "zod": "^4.6.7"
+  }
+}
