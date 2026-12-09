@@ -231,3 +231,19 @@ No logic, API, state or behaviour changed. Same props/handlers. Only markup and 
 **Backend issue noticed during screenshots (not fixed here; visual-only task):** one live scan failed with
 "LLM returned invalid JSON after 2 retries: Unexpected end of JSON input". Groq occasionally rejects gpt-oss output
 (`json_validate_failed`), and `callJson` retried the *same* provider 3 times. Proposed fix: on `bad_output`, fall through to the next provider.
+
+## Pre-P5 fixes
+1. **Model fallback on invalid JSON:** `callJson` now keeps an `avoid` set. A model that returns invalid JSON (or that Groq rejects with
+   `json_validate_failed`) goes to the end of the chain for the retry, so the next attempt is answered by a *different* model.
+   Tested with a fake chain: broken-model → good-model, 1 retry, correct result.
+2. **"Failed running src/server.js" with `npm run dev`:** Express 5's `app.listen(port, cb)` calls `cb(err)` when listening fails
+   (e.g. `EADDRINUSE`). Our callback ignored `err` and printed "BugHunter API on …" anyway, which was misleading. The port was busy because
+   test servers from the UI checks were using 4000 (and my cleanup that stopped processes on port 4000 may have stopped Isha's dev server).
+   Fix: check `err` and print a clear "Port 4000 is already in use" message with `netstat`/`taskkill` instructions, exit code 1.
+   Lesson: read the framework's changelog. Express 5 changed listen-error behaviour.
+
+## Phase 5: Deploy (Render + Vercel)
+- `backend/Dockerfile` is based on `mcr.microsoft.com/playwright:v1.65.2-noble` (tag checked on MCR). `playwright` is pinned to exactly
+  `1.65.2` in package.json, because a version mismatch means "Executable doesn't exist" at runtime (the same error we hit locally in P1).
+- `npm ci --omit=dev --ignore-scripts`: the image already has Chromium, so we skip our postinstall download. Runs as the non-root `pwuser`.
+- Only `src/` and `test-apps/` are copied into the image. `eval/` (with the answer key) is never deployed.

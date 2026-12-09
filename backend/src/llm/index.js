@@ -15,6 +15,8 @@ export function resetLlmStats() {
 }
 
 let chain = null;
+/** Test hook: replace the provider chain. */
+export function __setChainForTest(c) { chain = c; }
 const usage = new Map();     // provider name -> [{t, tokens}] in the last 60 s
 const cooldown = new Map();  // provider name -> timestamp when usable again
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -33,14 +35,16 @@ function waitNeeded(p, estimate) {
   return 60_000;
 }
 
-async function completeWithFallback(system, user) {
+async function completeWithFallback(system, user, avoid = new Set()) {
   chain ??= buildChain();
   if (!chain.length) throw new Error('No LLM provider configured. Set GROQ_API_KEY (and/or GEMINI_API_KEY + GEMINI_MODEL) in backend/.env');
   const estimate = estimateTokens(system + user) + 300;
   let lastErr;
   for (;;) {
     let soonest = Infinity;
-    for (const p of chain) {
+    // Providers that just produced invalid JSON go last, so a retry is answered by a different model.
+    const ordered = [...chain.filter((p) => !avoid.has(p.name)), ...chain.filter((p) => avoid.has(p.name))];
+    for (const p of ordered) {
       const cool = (cooldown.get(p.name) || 0) - Date.now();
       const wait = Math.max(cool, waitNeeded(p, estimate));
       if (wait > 0) { soonest = Math.min(soonest, wait); continue; } // busy -> try next provider
@@ -82,14 +86,16 @@ function parseJson(text) {
 export async function callJson({ system, user, schema, meta = {} }) {
   let prompt = user;
   let lastError;
+  const avoid = new Set(); // models that gave invalid output during this call
   for (let i = 0; i <= config.limits.llmRetries; i++) {
-    const { text, provider } = await completeWithFallback(system, prompt);
+    const { text, provider } = await completeWithFallback(system, prompt, avoid);
     meta.provider = provider;
     try {
       return schema.parse(parseJson(text));
     } catch (err) {
       lastError = err;
       llmStats.retriesBadJson++;
+      avoid.add(provider); // next attempt: prefer a different model
       const why = err.issues ? JSON.stringify(err.issues).slice(0, 400) : err.message;
       if (process.env.DEBUG_LLM) console.warn(`  [llm] invalid reply from ${provider}:`, text.slice(0, 300), '\n  issue:', why);
       prompt = `${user}\n\nYour previous reply was invalid: ${why}\nReply again with ONLY valid JSON matching the required shape.`;

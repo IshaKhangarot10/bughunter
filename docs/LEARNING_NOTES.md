@@ -128,4 +128,14 @@ One `Scan` document holds everything (requirements, results, steps, thumbnails),
   framer-motion (`MotionConfig reducedMotion="user"`, `useReducedMotion()` for the count-up).
 - **Test UI with screenshots:** Playwright at 3 widths caught 3 layout bugs my eyes would have missed in a hurry.
 
-*(Docker: added in P5.)*
+## 18. Docker image for Playwright (`backend/Dockerfile`)
+- A browser needs many Linux system libraries (fonts, graphics, audio). Microsoft publishes images with all of them plus the browsers:
+  `mcr.microsoft.com/playwright:v<version>-noble` (noble = Ubuntu 24.04).
+- **The versions must match:** the npm `playwright` package looks for a browser *build number*. If the image has a different build,
+  you get "Executable doesn't exist". So pin both to `1.65.2`.
+- Layer caching: copy `package*.json` and `npm ci` first, then the source, so code changes don't reinstall dependencies.
+- `--disable-dev-shm-usage`: Docker gives `/dev/shm` only 64 MB, and Chromium can crash using it. This flag makes it use `/tmp` instead.
+- Render free tier: 512 MB RAM, sleeps after ~15 min idle (cold start ~60 s), and sets `PORT` for you.
+
+## 19. Express 5 gotcha
+`app.listen(port, (err) => …)`: in Express 5 the callback also receives errors such as `EADDRINUSE`. Always check `err`.

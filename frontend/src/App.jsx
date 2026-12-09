@@ -26,8 +26,7 @@ function useServerUp() {
   return up;
 }
 
-// Set to the repo URL after it's created (P5).
-const GITHUB_URL = 'https://github.com/';
+const GITHUB_URL = 'https://github.com/IshaKhangarot10/bughunter';
 
 const PHASE_TEXT = { submitting: 'Sending…', queued: 'Queued: waiting for the browser (one scan runs at a time)…', running: 'Agent is testing your app…' };
 

@@ -16,4 +16,20 @@ app.get('/', (req, res) => res.send('BugHunter API is running. See /api/health')
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'server_error', message: 'Something went wrong.' }); });
 
 await connectDb();
-app.listen(config.port, () => console.log(`BugHunter API on http://localhost:${config.port}`));
+// Express 5 calls this callback with an error if listening fails (e.g. port busy), so check it.
+const server = app.listen(config.port, (err) => {
+  if (err) return onListenError(err);
+  console.log(`BugHunter API on http://localhost:${config.port}`);
+});
+
+function onListenError(err) {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\n❌ Port ${config.port} is already in use (probably another BugHunter server is still running).`
+      + `\n   Fix: close the other terminal running the server, or run on another port: set PORT=4001 in backend/.env`
+      + `\n   Windows: find it with  netstat -ano | findstr :${config.port}   then  taskkill /PID <pid> /F\n`);
+  } else {
+    console.error('Server failed to start:', err);
+  }
+  process.exit(1);
+}
+server.on('error', onListenError);
