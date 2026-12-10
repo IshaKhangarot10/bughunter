@@ -11,8 +11,30 @@ Give BugHunter an app URL and the prompt the app was built from. It will:
 
 You can watch the agent's steps stream in live.
 
-![BugHunter screenshot](docs/screenshot.png)
-<!-- TODO: add docs/screenshot.png -->
+![BugHunter home page](docs/screenshots/1-home.png)
+
+**A finished scan of the gallery test app.** The rule checks caught the missing image and its 404 response. Each finding comes with a severity, steps to reproduce and a fix prompt.
+
+![Scan result with bugs found](docs/screenshots/2-scan-bugs-found.png)
+
+<details>
+<summary>More screenshots: eval card, requirements checklist, agent timeline</summary>
+
+**Eval card (v1 blind numbers) and the requirements checklist with evidence**
+
+![Eval card and checklist](docs/screenshots/3-eval-and-checklist.png)
+
+**Per-app eval results and why v1 missed two bugs**
+
+![Eval details](docs/screenshots/4-eval-details.png)
+
+**Agent timeline.** Every step shows the action, what changed on the page, a screenshot, and which model answered.
+
+![Agent timeline](docs/screenshots/5-agent-timeline.png)
+![Timeline steps](docs/screenshots/6-timeline-steps.png)
+![Timeline with model fallback](docs/screenshots/7-timeline-models.png)
+
+</details>
 
 **Live demo:** https://bughunter-seven.vercel.app · **Write-up:** [docs/PROBLEM_DESCRIPTION.md](docs/PROBLEM_DESCRIPTION.md) · **Build transcript:** `<TRANSCRIPT_URL>`
 
