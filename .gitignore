@@ -5,3 +5,9 @@ dist/
 backend/screenshots/
 *.log
 .DS_Store
+
+# Personal study notes (kept locally, not in the repo)
+docs/
+
+# Exported Claude Code transcripts
+2026-*.txt

@@ -11,32 +11,32 @@ Give BugHunter an app URL and the prompt the app was built from. It will:
 
 You can watch the agent's steps stream in live.
 
-![BugHunter home page](docs/screenshots/1-home.png)
+![BugHunter home page](assets/screenshots/1-home.png)
 
 **A finished scan of the gallery test app.** The rule checks caught the missing image and its 404 response. Each finding comes with a severity, steps to reproduce and a fix prompt.
 
-![Scan result with bugs found](docs/screenshots/2-scan-bugs-found.png)
+![Scan result with bugs found](assets/screenshots/2-scan-bugs-found.png)
 
 <details>
 <summary>More screenshots: eval card, requirements checklist, agent timeline</summary>
 
 **Eval card (v1 blind numbers) and the requirements checklist with evidence**
 
-![Eval card and checklist](docs/screenshots/3-eval-and-checklist.png)
+![Eval card and checklist](assets/screenshots/3-eval-and-checklist.png)
 
 **Per-app eval results and why v1 missed two bugs**
 
-![Eval details](docs/screenshots/4-eval-details.png)
+![Eval details](assets/screenshots/4-eval-details.png)
 
 **Agent timeline.** Every step shows the action, what changed on the page, a screenshot, and which model answered.
 
-![Agent timeline](docs/screenshots/5-agent-timeline.png)
-![Timeline steps](docs/screenshots/6-timeline-steps.png)
-![Timeline with model fallback](docs/screenshots/7-timeline-models.png)
+![Agent timeline](assets/screenshots/5-agent-timeline.png)
+![Timeline steps](assets/screenshots/6-timeline-steps.png)
+![Timeline with model fallback](assets/screenshots/7-timeline-models.png)
 
 </details>
 
-**Live demo:** https://bughunter-seven.vercel.app · **Write-up:** [docs/PROBLEM_DESCRIPTION.md](docs/PROBLEM_DESCRIPTION.md) · **Build transcript:** `<TRANSCRIPT_URL>`
+**Live demo:** https://bughunter-seven.vercel.app · **Build transcript:** `<TRANSCRIPT_URL>`
 
 > If the backend is asleep (free hosting), give it up to 60 s to wake up. You can also click **View example report** to see a finished scan right away.
 
@@ -141,13 +141,6 @@ The fixes worked for what they targeted, but the agent's judgement varies from r
 - Scans are paced to stay inside Groq's free-tier limits, so a scan takes about a minute.
 - The demo is capped at **5 scans per IP per hour** and **25 per day** in total. Only http/https URLs are allowed, and private or local addresses are blocked.
 - The LLM can give slightly different verdicts on different runs, even at temperature 0.
-
-## Project docs
-
-- [docs/PROBLEM_DESCRIPTION.md](docs/PROBLEM_DESCRIPTION.md): problem, solution, results and limits
-- [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md): phase-by-phase build log and decisions
-- [docs/LEARNING_NOTES.md](docs/LEARNING_NOTES.md): concepts explained
-- [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md): likely questions and answers
 
 ## Links
 
