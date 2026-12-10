@@ -36,7 +36,7 @@ You can watch the agent's steps stream in live.
 
 </details>
 
-**Live demo:** https://bughunter-seven.vercel.app · **Build transcript:** `<TRANSCRIPT_URL>`
+**Live demo:** https://bughunter-seven.vercel.app · **Problem statement & write-up:** [Google Doc](https://docs.google.com/document/d/1b6HYzJn-CCuo_COcElZBP24obzy224yDlF3A3ab5p20/edit?usp=sharing) · **Build transcript:** [Google Doc](https://docs.google.com/document/d/1ZFP0Yh1ZY8glUoMbnQKrULdB4nOCpGARsc5Fb7uY8xs/edit?usp=sharing)
 
 > If the backend is asleep (free hosting), give it up to 60 s to wake up. You can also click **View example report** to see a finished scan right away.
 
@@ -146,4 +146,5 @@ The fixes worked for what they targeted, but the agent's judgement varies from r
 
 - Live demo: https://bughunter-seven.vercel.app
 - GitHub: https://github.com/IshaKhangarot10/bughunter
-- Build transcript: `<TRANSCRIPT_URL>`
+- Problem statement & write-up: https://docs.google.com/document/d/1b6HYzJn-CCuo_COcElZBP24obzy224yDlF3A3ab5p20/edit?usp=sharing
+- Build transcript: https://docs.google.com/document/d/1ZFP0Yh1ZY8glUoMbnQKrULdB4nOCpGARsc5Fb7uY8xs/edit?usp=sharing
