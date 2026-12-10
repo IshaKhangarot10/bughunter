@@ -1,17 +1,18 @@
 {
   "summary": {
-    "date": "2026-12-09T21:36:02.654Z",
+    "date": "2026-12-10T12:36:17.708Z",
     "appsPlanned": 10,
     "appsScored": 10,
-    "caught": 8,
-    "missed": 2,
-    "falseAlarms": 1,
-    "avgSeconds": 56.1,
+    "caught": 9,
+    "missed": 1,
+    "falseAlarms": 2,
+    "avgSeconds": 49.2,
     "llmCalls": 158,
-    "llmTokens": 115896,
+    "llmTokens": 111677,
     "providers": {
-      "groq:openai/gpt-oss-120b": 77,
-      "groq:qwen/qwen3.8-27b": 79
+      "groq:openai/gpt-oss-120b": 65,
+      "groq:qwen/qwen3.8-27b": 69,
+      "gemini:gemini-3.5-flash": 16
     },
     "stoppedBecause": null,
     "settings": {
@@ -36,12 +37,14 @@
       "matched": [
         "R5 \"Remaining counter\""
       ],
-      "falseAlarms": [],
+      "falseAlarms": [
+        "R1 \"Add task\": After adding, observed list shows 'Write tests' but task counter remains '3 tasks remaining' instead of '4 tasks remaining'"
+      ],
       "couldNotTest": [],
-      "seconds": 18.259,
+      "seconds": 24.457,
       "llm": {
         "calls": 14,
-        "tokens": 10650,
+        "tokens": 10622,
         "retriesBadJson": 0,
         "fallbacks": 0,
         "pacingWaitMs": 0,
@@ -50,7 +53,7 @@
           "groq:qwen/qwen3.8-27b": 6
         }
       },
-      "verdicts": "R1:PASS R2:PASS R3:PASS R4:PASS R5:FAIL"
+      "verdicts": "R1:FAIL R2:PASS R3:PASS R4:PASS R5:FAIL"
     },
     {
       "app": "login",
@@ -64,16 +67,17 @@
       ],
       "falseAlarms": [],
       "couldNotTest": [],
-      "seconds": 59.659,
+      "seconds": 59.524,
       "llm": {
-        "calls": 18,
-        "tokens": 11949,
+        "calls": 19,
+        "tokens": 11871,
         "retriesBadJson": 0,
-        "fallbacks": 1,
-        "pacingWaitMs": 40733,
+        "fallbacks": 2,
+        "pacingWaitMs": 30137,
         "byProvider": {
           "groq:openai/gpt-oss-120b": 9,
-          "groq:qwen/qwen3.8-27b": 8
+          "groq:qwen/qwen3.8-27b": 7,
+          "gemini:gemini-3.5-flash": 1
         }
       },
       "verdicts": "R1:PASS R2:PASS R3:FAIL R4:PASS R5:PASS"
@@ -84,54 +88,54 @@
       "caught": false,
       "caughtBy": [],
       "matched": [],
-      "falseAlarms": [
-        "R1 \"Digit and Decimal Input\": Clicking button '7' produced no visible change in the display"
-      ],
+      "falseAlarms": [],
       "couldNotTest": [
-        "R3 \"Division by Zero Error\": After clicking '1', '÷', '0', and '=', the display did not show '1 ÷ 0' or 'Error'; instead, the tex"
+        "R2 \"Basic Arithmetic Operations\": Operator button '+' click produced no visible change in display"
       ],
-      "seconds": 114.7,
+      "seconds": 83.957,
       "llm": {
         "calls": 23,
-        "tokens": 18484,
-        "retriesBadJson": 0,
+        "tokens": 18404,
+        "retriesBadJson": 1,
         "fallbacks": 0,
-        "pacingWaitMs": 89917,
+        "pacingWaitMs": 3797,
         "byProvider": {
           "groq:qwen/qwen3.8-27b": 12,
-          "groq:openai/gpt-oss-120b": 11
+          "groq:openai/gpt-oss-120b": 8,
+          "gemini:gemini-3.5-flash": 3
         }
       },
-      "verdicts": "R1:FAIL R2:PASS R3:COULD_NOT_TEST R4:PASS"
+      "verdicts": "R1:PASS R2:COULD_NOT_TEST R3:PASS R4:PASS"
     },
     {
       "app": "cart",
       "bug": "Remove button throws an uncaught TypeError and the item stays in the cart.",
       "caught": true,
       "caughtBy": [
+        "agent",
         "rule:page_error"
       ],
       "matched": [
+        "R4 \"Remove Item\"",
+        "R5 \"Calculate Total Price\"",
         "rule:page_error"
       ],
       "falseAlarms": [],
-      "couldNotTest": [
-        "R3 \"Remove product from cart\": pageerror: Cannot read properties of undefined (reading 'toLowerCase')",
-        "R5 \"Cart updates after removal\": pageerror: Cannot read properties of undefined (reading 'toLowerCase') on clicking Remove Notebook a"
-      ],
-      "seconds": 64.611,
+      "couldNotTest": [],
+      "seconds": 64.525,
       "llm": {
-        "calls": 18,
-        "tokens": 13682,
+        "calls": 21,
+        "tokens": 16217,
         "retriesBadJson": 0,
-        "fallbacks": 0,
-        "pacingWaitMs": 42697,
+        "fallbacks": 1,
+        "pacingWaitMs": 24593,
         "byProvider": {
-          "groq:openai/gpt-oss-120b": 9,
-          "groq:qwen/qwen3.8-27b": 9
+          "groq:qwen/qwen3.8-27b": 8,
+          "gemini:gemini-3.5-flash": 5,
+          "groq:openai/gpt-oss-120b": 7
         }
       },
-      "verdicts": "R1:PASS R2:PASS R3:COULD_NOT_TEST R4:PASS R5:COULD_NOT_TEST"
+      "verdicts": "R1:PASS R2:PASS R3:PASS R4:FAIL R5:FAIL"
     },
     {
       "app": "signup",
@@ -145,16 +149,17 @@
       ],
       "falseAlarms": [],
       "couldNotTest": [],
-      "seconds": 67.24,
+      "seconds": 58.711,
       "llm": {
-        "calls": 20,
-        "tokens": 14501,
-        "retriesBadJson": 0,
-        "fallbacks": 0,
-        "pacingWaitMs": 45637,
+        "calls": 23,
+        "tokens": 13700,
+        "retriesBadJson": 1,
+        "fallbacks": 3,
+        "pacingWaitMs": 23877,
         "byProvider": {
-          "groq:openai/gpt-oss-120b": 11,
-          "groq:qwen/qwen3.8-27b": 9
+          "groq:qwen/qwen3.8-27b": 4,
+          "gemini:gemini-3.5-flash": 7,
+          "groq:openai/gpt-oss-120b": 8
         }
       },
       "verdicts": "R1:PASS R2:PASS R3:FAIL R4:PASS"
@@ -169,26 +174,27 @@
         "rule:http_error"
       ],
       "matched": [
-        "R1 \"Display grid of images\"",
-        "R5 \"Caption matches image\"",
+        "R1 \"Display six images with captions\"",
         "rule:broken_image",
         "rule:http_error"
       ],
       "falseAlarms": [],
-      "couldNotTest": [],
-      "seconds": 54.934,
+      "couldNotTest": [
+        "R4 \"Responsive grid layout\": No UI action can change window width; requirement cannot be verified via available interactions"
+      ],
+      "seconds": 41.041,
       "llm": {
-        "calls": 13,
-        "tokens": 9899,
+        "calls": 9,
+        "tokens": 5554,
         "retriesBadJson": 0,
-        "fallbacks": 0,
-        "pacingWaitMs": 35295,
+        "fallbacks": 1,
+        "pacingWaitMs": 23586,
         "byProvider": {
-          "groq:openai/gpt-oss-120b": 5,
-          "groq:qwen/qwen3.8-27b": 8
+          "groq:qwen/qwen3.8-27b": 7,
+          "groq:openai/gpt-oss-120b": 1
         }
       },
-      "verdicts": "R1:FAIL R2:PASS R3:PASS R4:PASS R5:FAIL"
+      "verdicts": "R1:FAIL R2:PASS R3:PASS R4:COULD_NOT_TEST"
     },
     {
       "app": "search",
@@ -198,21 +204,21 @@
         "agent"
       ],
       "matched": [
-        "R2 \"Case-insensitive search matches title\"",
-        "R3 \"Case-insensitive search matches author\""
+        "R2 \"Search filters list case‑insensitively\"",
+        "R3 \"Search matches title or author\""
       ],
       "falseAlarms": [],
       "couldNotTest": [],
-      "seconds": 17.794,
+      "seconds": 27.965,
       "llm": {
-        "calls": 10,
-        "tokens": 7554,
+        "calls": 11,
+        "tokens": 8675,
         "retriesBadJson": 0,
         "fallbacks": 0,
-        "pacingWaitMs": 3119,
+        "pacingWaitMs": 9170,
         "byProvider": {
-          "groq:openai/gpt-oss-120b": 4,
-          "groq:qwen/qwen3.8-27b": 6
+          "groq:openai/gpt-oss-120b": 7,
+          "groq:qwen/qwen3.8-27b": 4
         }
       },
       "verdicts": "R1:PASS R2:FAIL R3:FAIL R4:PASS R5:PASS"
@@ -220,26 +226,30 @@
     {
       "app": "counter",
       "bug": "Reset sets the count to undefined (shows 'Count: undefined').",
-      "caught": false,
-      "caughtBy": [],
-      "matched": [],
-      "falseAlarms": [],
-      "couldNotTest": [
-        "R5 \"Reset Functionality\": Agent repeated the same action 3 times (click|2|null) without progress."
+      "caught": true,
+      "caughtBy": [
+        "agent",
+        "rule:bad_text"
       ],
-      "seconds": 54.011,
+      "matched": [
+        "R5 \"Reset Function\"",
+        "rule:bad_text"
+      ],
+      "falseAlarms": [],
+      "couldNotTest": [],
+      "seconds": 46.094,
       "llm": {
-        "calls": 14,
-        "tokens": 8573,
+        "calls": 12,
+        "tokens": 7731,
         "retriesBadJson": 0,
-        "fallbacks": 1,
-        "pacingWaitMs": 37476,
+        "fallbacks": 0,
+        "pacingWaitMs": 25381,
         "byProvider": {
-          "groq:qwen/qwen3.8-27b": 4,
-          "groq:openai/gpt-oss-120b": 9
+          "groq:qwen/qwen3.8-27b": 6,
+          "groq:openai/gpt-oss-120b": 6
         }
       },
-      "verdicts": "R1:PASS R2:PASS R3:PASS R4:PASS R5:COULD_NOT_TEST"
+      "verdicts": "R1:PASS R2:PASS R3:PASS R4:PASS R5:FAIL"
     },
     {
       "app": "contact",
@@ -250,26 +260,27 @@
         "rule:http_error"
       ],
       "matched": [
-        "R2 \"Successful submission\"",
+        "R2 \"Successful submission displays confirmation\"",
         "rule:http_error"
       ],
       "falseAlarms": [],
       "couldNotTest": [
-        "R4 \"Message field accepts multiline input\": After clicking Send message, error text 'Sorry, your message could not be sent. Please try again lat"
+        "R3 \"Form clears after successful submission\": Error message displayed and 404 response; fields remain filled",
+        "R4 \"Send button triggers server request\": No network activity observable through UI"
       ],
-      "seconds": 60.735,
+      "seconds": 52.431,
       "llm": {
-        "calls": 16,
-        "tokens": 11779,
+        "calls": 14,
+        "tokens": 9876,
         "retriesBadJson": 0,
         "fallbacks": 0,
-        "pacingWaitMs": 41097,
+        "pacingWaitMs": 29544,
         "byProvider": {
-          "groq:openai/gpt-oss-120b": 8,
-          "groq:qwen/qwen3.8-27b": 8
+          "groq:openai/gpt-oss-120b": 5,
+          "groq:qwen/qwen3.8-27b": 9
         }
       },
-      "verdicts": "R1:PASS R2:FAIL R3:PASS R4:COULD_NOT_TEST"
+      "verdicts": "R1:PASS R2:FAIL R3:COULD_NOT_TEST R4:COULD_NOT_TEST"
     },
     {
       "app": "nav",
@@ -281,29 +292,29 @@
         "rule:http_error"
       ],
       "matched": [
-        "R4 \"Pricing plans listed\"",
-        "R5 \"Navigation loads correct content\"",
+        "R5 \"Link navigation works\"",
         "rule:dead_link",
         "rule:http_error"
       ],
-      "falseAlarms": [],
-      "couldNotTest": [
-        "R2 \"Current page highlighted\": Visible text only shows 'Home About Pricing Contact' with no styling cues; interactive elements are ",
-        "R3 \"Page heading displayed\": Agent error: LLM returned invalid JSON after 2 retries: [\n  {\n    \"code\": \"custom\",\n    \"path\": [],\n"
+      "falseAlarms": [
+        "R2 \"Current page highlight\": URL changed to about.html and page content updated, but no indication of the About link being highlighted was observed"
       ],
-      "seconds": 48.906,
+      "couldNotTest": [
+        "R4 \"Pricing plans list\": Navigating to the Pricing page (pricing.htm) resulted in a 404 error: 'Cannot GET /test-apps/nav/pri"
+      ],
+      "seconds": 32.894,
       "llm": {
         "calls": 12,
-        "tokens": 8825,
-        "retriesBadJson": 3,
+        "tokens": 9027,
+        "retriesBadJson": 1,
         "fallbacks": 0,
-        "pacingWaitMs": 30052,
+        "pacingWaitMs": 6663,
         "byProvider": {
-          "groq:openai/gpt-oss-120b": 3,
-          "groq:qwen/qwen3.8-27b": 9
+          "groq:openai/gpt-oss-120b": 6,
+          "groq:qwen/qwen3.8-27b": 6
         }
       },
-      "verdicts": "R1:PASS R2:COULD_NOT_TEST R3:COULD_NOT_TEST R4:FAIL R5:FAIL"
+      "verdicts": "R1:PASS R2:FAIL R3:PASS R4:COULD_NOT_TEST R5:FAIL"
     }
   ]
 }

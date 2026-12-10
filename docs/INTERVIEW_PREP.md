@@ -82,3 +82,6 @@ so nothing is duplicated. When the `done` event arrives, the final report is fet
 - Use the Playwright accessibility snapshot (`ariaSnapshot`) for richer structure, including shadow DOM.
 - Add a cheap vision check on the final screenshot for visual requirements.
 - Run requirements in parallel browser contexts once rate limits allow.
+
+## Q: Did your fixes work? (eval v2)
+"Partly. On the same 10 apps, v2 caught 9/10 instead of 8, but false alarms went from 1 to 2. Counter is fixed. Calculator is still missed, now for a different reason: the model expected '+' to change the display. Both new false alarms were wrong judgements by the model, not code bugs. I report v1 as the headline because v2 is measured on the apps I fixed against, so it's optimistic. The real lesson is run-to-run variance: next I'd run each app several times and report a range."

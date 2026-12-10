@@ -247,3 +247,15 @@ No logic, API, state or behaviour changed. Same props/handlers. Only markup and 
   `1.65.2` in package.json, because a version mismatch means "Executable doesn't exist" at runtime (the same error we hit locally in P1).
 - `npm ci --omit=dev --ignore-scripts`: the image already has Chromium, so we skip our postinstall download. Runs as the non-root `pwuser`.
 - Only `src/` and `test-apps/` are copied into the image. `eval/` (with the answer key) is never deployed.
+
+## P5: Deploy (done 2026-12-10)
+
+- **Live:** frontend https://bughunter-seven.vercel.app · API https://bughunter-api-1nkd.onrender.com (Docker, Playwright 1.65.2 image). Both checked in an incognito window.
+- **Example report** regenerated from a real production scan (todo: 4 PASS, 1 FAIL, the planted counter bug), so it no longer shows a localhost URL.
+- **Eval v2** ("after fixes, same 10 apps, so optimistic"): 9/10 caught, 2 false alarms, 49.2 s/app, 158 calls / 111,677 tokens. Gemini answered 16 calls, so the fallback chain was used for real.
+  - Counter is now caught.
+  - Calculator is still missed: the agent expected "+" to change the display and gave up on that requirement.
+  - The 2 false alarms were wrong agent judgements (todo counter "not updating" on add; nav "no highlight").
+  - Takeaway: fixing a bug in the agent code doesn't remove run-to-run variation in the model's judgement. v1 stays the headline.
+- **Files:** v1 per-app runs are in `eval/runs-v1/`, v2 runs in `eval/runs-v2/`, summaries in `results-v1.*` / `results-v2.*`.
+- Wrote `README.md` and `docs/PROBLEM_DESCRIPTION.md`.

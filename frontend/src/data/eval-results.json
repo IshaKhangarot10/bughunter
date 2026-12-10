@@ -121,5 +121,132 @@
     ],
     "missedWhy": "Both misses were bugs in the agent code, not the model. Calculator: the before/after text diff used sets, so a \"7\" appearing on the display was invisible (a \"7\" button already existed). That also caused the one false alarm. Counter: the stuck-detector stopped the agent after three \"+\" clicks that were making progress, so Reset was never pressed. Both fixed afterwards."
   },
-  "v2": null
+  "v2": {
+    "summary": {
+      "date": "2026-12-10T12:36:17.708Z",
+      "appsPlanned": 10,
+      "appsScored": 10,
+      "caught": 9,
+      "missed": 1,
+      "falseAlarms": 2,
+      "avgSeconds": 49.2,
+      "llmCalls": 158,
+      "llmTokens": 111677,
+      "providers": {
+        "groq:openai/gpt-oss-120b": 65,
+        "groq:qwen/qwen3.8-27b": 69,
+        "gemini:gemini-3.5-flash": 16
+      },
+      "stoppedBecause": null,
+      "settings": {
+        "maxRequirements": 6,
+        "maxSteps": 8,
+        "scanTimeoutS": 240,
+        "chain": [
+          "groq:openai/gpt-oss-120b",
+          "groq:qwen/qwen3.8-27b",
+          "gemini:gemini-3.5-flash"
+        ]
+      }
+    },
+    "rows": [
+      {
+        "app": "todo",
+        "bug": "Remaining-tasks counter does not update when a task is marked complete.",
+        "caught": true,
+        "caughtBy": [
+          "agent"
+        ],
+        "seconds": 24.457
+      },
+      {
+        "app": "login",
+        "bug": "Wrong password shows no error message (field is just cleared).",
+        "caught": true,
+        "caughtBy": [
+          "agent"
+        ],
+        "seconds": 59.524
+      },
+      {
+        "app": "calculator",
+        "bug": "The × button adds instead of multiplying.",
+        "caught": false,
+        "caughtBy": [],
+        "seconds": 83.957
+      },
+      {
+        "app": "cart",
+        "bug": "Remove button throws an uncaught TypeError and the item stays in the cart.",
+        "caught": true,
+        "caughtBy": [
+          "agent",
+          "rule:page_error"
+        ],
+        "seconds": 64.525
+      },
+      {
+        "app": "signup",
+        "bug": "Password minimum length (8 characters) is not enforced.",
+        "caught": true,
+        "caughtBy": [
+          "agent"
+        ],
+        "seconds": 58.711
+      },
+      {
+        "app": "gallery",
+        "bug": "The 'Sunset' image file is missing (broken image, 404).",
+        "caught": true,
+        "caughtBy": [
+          "agent",
+          "rule:broken_image",
+          "rule:http_error"
+        ],
+        "seconds": 41.041
+      },
+      {
+        "app": "search",
+        "bug": "Search is case-sensitive (lowercase 'tolkien' finds nothing).",
+        "caught": true,
+        "caughtBy": [
+          "agent"
+        ],
+        "seconds": 27.965
+      },
+      {
+        "app": "counter",
+        "bug": "Reset sets the count to undefined (shows 'Count: undefined').",
+        "caught": true,
+        "caughtBy": [
+          "agent",
+          "rule:bad_text"
+        ],
+        "seconds": 46.094
+      },
+      {
+        "app": "contact",
+        "bug": "Form posts to a missing endpoint (404), so the message is never sent and no confirmation appears.",
+        "caught": true,
+        "caughtBy": [
+          "agent",
+          "rule:http_error"
+        ],
+        "seconds": 52.431
+      },
+      {
+        "app": "nav",
+        "bug": "Pricing nav link points to pricing.htm, which does not exist (dead link, 404).",
+        "caught": true,
+        "caughtBy": [
+          "agent",
+          "rule:dead_link",
+          "rule:http_error"
+        ],
+        "seconds": 32.894
+      }
+    ],
+    "label": "after fixes, same 10 apps, so optimistic",
+    "missedWhy": "Calculator still missed: the agent expected pressing \"+\" to change the display, saw no change and marked the arithmetic requirement COULD_NOT_TEST, so × was never checked. Two new false alarms, both wrong agent judgements: todo (claimed adding a task did not update the counter; the app code does update it) and nav (expected a visual highlight on the current-page link that the prompt did not clearly require)."
+  }
 }

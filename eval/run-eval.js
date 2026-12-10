@@ -1,7 +1,7 @@
 // Runs BugHunter on all 10 test apps and scores it against eval/answer-key.json.
 //   npm run eval                  (all apps)
 //   npm run eval -- --only=todo,cart
-// Writes eval/results.md, eval/results.json and eval/runs/<app>.json (full reports, no screenshots).
+// Writes eval/results.md, eval/results.json and eval/runs/<app>.json (renamed to runs-v1/ and runs-v2/ after each official run; full reports, no screenshots).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

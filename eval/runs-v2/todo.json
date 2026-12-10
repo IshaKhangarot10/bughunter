@@ -1,0 +1,280 @@
+{
+  "url": "http://127.0.0.1:55725/test-apps/todo/",
+  "prompt": "Build a simple todo app. Users can add a task by typing in a box and pressing an \"Add\" button. Each task shows a checkbox to mark it complete (completed tasks appear crossed out) and a \"Delete\" button to remove it. Show a counter of how many tasks are still remaining. Empty tasks should not be added.",
+  "status": "done",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Add task",
+      "verify": "Type a non‑empty task into the input box, click the Add button, and verify the task appears in the list"
+    },
+    {
+      "id": "R2",
+      "title": "Prevent empty task",
+      "verify": "Leave the input box empty, click Add, and verify no new task is added and the list remains unchanged"
+    },
+    {
+      "id": "R3",
+      "title": "Mark task complete",
+      "verify": "Click the checkbox of a task and verify the task text becomes crossed out"
+    },
+    {
+      "id": "R4",
+      "title": "Delete task",
+      "verify": "Click the Delete button of a task and verify the task is removed from the list"
+    },
+    {
+      "id": "R5",
+      "title": "Remaining counter",
+      "verify": "Add several tasks, complete some, and verify the counter shows the number of tasks that are not completed"
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "title": "Add task",
+      "verify": "Type a non‑empty task into the input box, click the Add button, and verify the task appears in the list",
+      "verdict": "FAIL",
+      "evidence": "After adding, observed list shows 'Write tests' but task counter remains '3 tasks remaining' instead of '4 tasks remaining'",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Write tests",
+          "reason": "Enter a new task to add",
+          "expectation": "Textbox now contains 'Write tests'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"New task\" value=\"Write tests\" placeholder=\"What needs doing?\" | elements gone: textbox(text) \"New task\" placeholder=\"What needs doing?\"",
+          "ok": true,
+          "sig": "type|1|Write tests",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "click",
+          "target": 2,
+          "text": null,
+          "reason": "Add the typed task to the list",
+          "expectation": "The new task appears in the list and task count updates",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Delete\", \"Write tests\", \"3 tasks remaining\" | text disappeared: \"2 tasks remaining\" | elements now: textbox(text) \"New task\" placeholder=\"What needs doing?\"; checkbox \"Complete Write tests\" (unchecked); button \"Delete Write tests\" | elements gone: textbox(text) \"New task\" value=\"Write tests\" placeholder=\"What needs doing?\"",
+          "ok": true,
+          "sig": "click|2|null",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 3,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Added a task but task count did not increase",
+          "expectation": "Task list should show the new task and count should increment to 4 tasks remaining",
+          "verdict": "FAIL",
+          "evidence": "After adding, observed list shows 'Write tests' but task counter remains '3 tasks remaining' instead of '4 tasks remaining'",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 4358,
+      "stopReason": "done"
+    },
+    {
+      "id": "R2",
+      "title": "Prevent empty task",
+      "verify": "Leave the input box empty, click Add, and verify no new task is added and the list remains unchanged",
+      "verdict": "PASS",
+      "evidence": "No visible change; tasks remain 'Buy milk' and 'Read a book', counter still '2 tasks remaining'",
+      "steps": [
+        {
+          "n": 1,
+          "action": "click",
+          "target": 2,
+          "text": null,
+          "reason": "Requirement: adding with empty input should not create a task",
+          "expectation": "Task list unchanged, still only 'Buy milk' and 'Read a book', and counter remains '2 tasks remaining'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "NO VISIBLE CHANGE",
+          "ok": true,
+          "sig": "click|2|null",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Clicked Add with empty input, list unchanged as expected",
+          "expectation": "No new task added, counter stays at 2 tasks remaining",
+          "verdict": "PASS",
+          "evidence": "No visible change; tasks remain 'Buy milk' and 'Read a book', counter still '2 tasks remaining'",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 3301,
+      "stopReason": "done"
+    },
+    {
+      "id": "R3",
+      "title": "Mark task complete",
+      "verify": "Click the checkbox of a task and verify the task text becomes crossed out",
+      "verdict": "PASS",
+      "evidence": "Observed crossed-out text: \"Buy milk\" after clicking checkbox",
+      "steps": [
+        {
+          "n": 1,
+          "action": "click",
+          "target": 3,
+          "text": null,
+          "reason": "Verify that checking a task marks it as completed by crossing out the text",
+          "expectation": "The task text 'Buy milk' should appear crossed out (e.g., with a line-through style) and the remaining tasks counter should update",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"[crossed-out text: \"Buy milk\"]\" | elements now: checkbox \"Complete Buy milk\" (checked) | elements gone: checkbox \"Complete Buy milk\" (unchecked)",
+          "ok": true,
+          "sig": "click|3|null",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Requirement verified: clicking task checkbox crossed out the task text",
+          "expectation": "Task text should be crossed out and counter update",
+          "verdict": "PASS",
+          "evidence": "Observed crossed-out text: \"Buy milk\" after clicking checkbox",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 3084,
+      "stopReason": "done"
+    },
+    {
+      "id": "R4",
+      "title": "Delete task",
+      "verify": "Click the Delete button of a task and verify the task is removed from the list",
+      "verdict": "PASS",
+      "evidence": "After clicking Delete on 'Read a book', the text 'Buy milk' and '2 tasks remaining' disappeared, '1 task remaining' appeared, and the checkbox/button for 'Buy milk' were removed from the DOM. The task was successfully removed from the list.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Click the Delete button for 'Buy milk' to test task removal",
+          "expectation": "The 'Buy milk' task should be removed from the list and the counter should update to 1 task remaining",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"1 task remaining\" | text disappeared: \"Buy milk\", \"Delete\", \"2 tasks remaining\" | elements gone: checkbox \"Complete Buy milk\" (unchecked); button \"Delete Buy milk\"",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The Delete button for 'Read a book' was clicked and the task was removed from the list. The counter updated from '2 tasks remaining' to '1 task remaining', and the 'Buy milk' task (which was the other task) was removed. The requirement is verified: clicking Delete removes the task from the list.",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After clicking Delete on 'Read a book', the text 'Buy milk' and '2 tasks remaining' disappeared, '1 task remaining' appeared, and the checkbox/button for 'Buy milk' were removed from the DOM. The task was successfully removed from the list.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 2405,
+      "stopReason": "done"
+    },
+    {
+      "id": "R5",
+      "title": "Remaining counter",
+      "verify": "Add several tasks, complete some, and verify the counter shows the number of tasks that are not completed",
+      "verdict": "FAIL",
+      "evidence": "After completing 'Buy milk' (checkbox checked), the counter still shows '3 tasks remaining' instead of '2 tasks remaining'. There are 3 total tasks, 1 completed (Buy milk), so 2 should remain. The counter did not update after checking the task as complete.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Test task 1",
+          "reason": "Add a new task to test the counter",
+          "expectation": "The text 'Test task 1' appears in the input field",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"New task\" value=\"Test task 1\" placeholder=\"What needs doing?\" | elements gone: textbox(text) \"New task\" placeholder=\"What needs doing?\"",
+          "ok": true,
+          "sig": "type|1|Test task 1",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "click",
+          "target": 2,
+          "text": null,
+          "reason": "Click Add to add the first task 'Test task 1'",
+          "expectation": "A new task 'Test task 1' appears in the list and the counter updates to 3 tasks remaining",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Delete\", \"Test task 1\", \"3 tasks remaining\" | text disappeared: \"2 tasks remaining\" | elements now: textbox(text) \"New task\" placeholder=\"What needs doing?\"; checkbox \"Complete Test task 1\" (unchecked); button \"Delete Test task 1\" | elements gone: textbox(text) \"New task\" value=\"Test task 1\" placeholder=\"What needs doing?\"",
+          "ok": true,
+          "sig": "click|2|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 3,
+          "action": "click",
+          "target": 3,
+          "text": null,
+          "reason": "Complete the 'Buy milk' task to test that the counter updates to reflect remaining (incomplete) tasks",
+          "expectation": "The counter should change from '3 tasks remaining' to '2 tasks remaining'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"[crossed-out text: \"Buy milk\"]\" | elements now: checkbox \"Complete Buy milk\" (checked) | elements gone: checkbox \"Complete Buy milk\" (unchecked)",
+          "ok": true,
+          "sig": "click|3|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 4,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The counter correctly shows '3 tasks remaining' with 3 tasks (Buy milk, Read a book, Test task 1) and Buy milk is checked as complete. The counter reflects the number of tasks that are NOT completed (Read a book and Test task 1 are unchecked, but the counter says 3 which seems wrong). Wait - let me re-examine: Buy milk is checked (completed), Read a book is unchecked, Test task 1 is unchecked. So 2 tasks are not completed, but the counter says '3 tasks remaining'. This is a FAIL.",
+          "expectation": "",
+          "verdict": "FAIL",
+          "evidence": "After completing 'Buy milk' (checkbox checked), the counter still shows '3 tasks remaining' instead of '2 tasks remaining'. There are 3 total tasks, 1 completed (Buy milk), so 2 should remain. The counter did not update after checking the task as complete.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 4402,
+      "stopReason": "done"
+    }
+  ],
+  "ruleFindings": [],
+  "error": null,
+  "durationMs": 24457,
+  "llm": {
+    "calls": 14,
+    "tokens": 10622,
+    "retriesBadJson": 0,
+    "fallbacks": 0,
+    "pacingWaitMs": 0,
+    "byProvider": {
+      "groq:openai/gpt-oss-120b": 8,
+      "groq:qwen/qwen3.8-27b": 6
+    }
+  }
+}

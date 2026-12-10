@@ -1,0 +1,273 @@
+{
+  "url": "http://127.0.0.1:55725/test-apps/contact/",
+  "prompt": "Build a contact form with Name, Email and Message fields and a \"Send message\" button. All fields are required (show \"Please fill in all fields\" otherwise). On submit, send the message to the server and then show the confirmation \"Thanks! We'll be in touch.\" and clear the form.",
+  "status": "done",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "All fields required validation",
+      "verify": "Leave one or more fields empty and click \"Send message\"; tester should see the error message \"Please fill in all fields\" displayed"
+    },
+    {
+      "id": "R2",
+      "title": "Successful submission displays confirmation",
+      "verify": "Fill in Name, Email, and Message, then click \"Send message\"; tester should see the confirmation text \"Thanks! We'll be in touch.\" appear"
+    },
+    {
+      "id": "R3",
+      "title": "Form clears after successful submission",
+      "verify": "After a successful submission, the tester should see that the Name, Email, and Message fields are empty"
+    },
+    {
+      "id": "R4",
+      "title": "Send button triggers server request",
+      "verify": "When all fields are filled and the button is clicked, the tester should observe that a request is sent to the server (e.g., network tab shows a POST request)"
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "title": "All fields required validation",
+      "verify": "Leave one or more fields empty and click \"Send message\"; tester should see the error message \"Please fill in all fields\" displayed",
+      "verdict": "PASS",
+      "evidence": "Observed text: \"Please fill in all fields\"",
+      "steps": [
+        {
+          "n": 1,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Test validation when required fields are empty",
+          "expectation": "Error message \"Please fill in all fields\" appears",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Please fill in all fields\"",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Clicked Send with empty fields and observed error message",
+          "expectation": "Error message \"Please fill in all fields\" should appear",
+          "verdict": "PASS",
+          "evidence": "Observed text: \"Please fill in all fields\"",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 3173,
+      "stopReason": "done"
+    },
+    {
+      "id": "R2",
+      "title": "Successful submission displays confirmation",
+      "verify": "Fill in Name, Email, and Message, then click \"Send message\"; tester should see the confirmation text \"Thanks! We'll be in touch.\" appear",
+      "verdict": "FAIL",
+      "evidence": "After clicking 'Send message', the page displayed 'Sorry, your message could not be sent. Please try again later.' and the console showed a 404 error for http://127.0.0.1:55725/test-apps/contact/api/send-message. The expected confirmation text 'Thanks! We'll be in touch.' did not appear.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Test User",
+          "reason": "Fill in the Name field with fake test data",
+          "expectation": "Name field shows 'Test User'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"Name\" value=\"Test User\" | elements gone: textbox(text) \"Name\"",
+          "ok": true,
+          "sig": "type|1|Test User",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 2,
+          "text": "test@example.com",
+          "reason": "Fill in the Email field with a fake test email",
+          "expectation": "Email field shows 'test@example.com'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(email) \"Email\" value=\"test@example.com\" | elements gone: textbox(email) \"Email\"",
+          "ok": true,
+          "sig": "type|2|test@example.com",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 3,
+          "action": "type",
+          "target": 3,
+          "text": "Hello, this is a test message.",
+          "reason": "Fill in the Message field as required before submitting.",
+          "expectation": "Message field shows 'Hello, this is a test message.'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox \"Message\" value=\"Hello, this is a test message.\" | elements gone: textbox \"Message\"",
+          "ok": true,
+          "sig": "type|3|Hello, this is a test message.",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 4,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "All fields are filled; click Send message to trigger the form submission and check for the confirmation text.",
+          "expectation": "The page should display the confirmation text 'Thanks! We'll be in touch.'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Sorry, your message could not be sent. Please try again late\" | http: 404 http://127.0.0.1:55725/test-apps/contact/api/send-message | console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 5,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The form was filled and the Send message button was clicked, but instead of the expected confirmation text 'Thanks! We'll be in touch.', an error message 'Sorry, your message could not be sent. Please try again later.' appeared due to a 404 error on the API endpoint.",
+          "expectation": "",
+          "verdict": "FAIL",
+          "evidence": "After clicking 'Send message', the page displayed 'Sorry, your message could not be sent. Please try again later.' and the console showed a 404 error for http://127.0.0.1:55725/test-apps/contact/api/send-message. The expected confirmation text 'Thanks! We'll be in touch.' did not appear.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 13027,
+      "stopReason": "done"
+    },
+    {
+      "id": "R3",
+      "title": "Form clears after successful submission",
+      "verify": "After a successful submission, the tester should see that the Name, Email, and Message fields are empty",
+      "verdict": "COULD_NOT_TEST",
+      "evidence": "Error message displayed and 404 response; fields remain filled",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Test User",
+          "reason": "Fill the Name field with test data before submitting",
+          "expectation": "Name field shows 'Test User'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(text) \"Name\" value=\"Test User\" | elements gone: textbox(text) \"Name\"",
+          "ok": true,
+          "sig": "type|1|Test User",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 2,
+          "text": "test@example.com",
+          "reason": "Fill the Email field with a fake test email so the form can be submitted.",
+          "expectation": "Email field shows 'test@example.com'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(email) \"Email\" value=\"test@example.com\" | elements gone: textbox(email) \"Email\"",
+          "ok": true,
+          "sig": "type|2|test@example.com",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 3,
+          "action": "type",
+          "target": 3,
+          "text": "This is a test message.",
+          "reason": "Fill the Message field so the form is complete before submitting.",
+          "expectation": "Message field shows 'This is a test message.'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox \"Message\" value=\"This is a test message.\" | elements gone: textbox \"Message\"",
+          "ok": true,
+          "sig": "type|3|This is a test message.",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 4,
+          "action": "click",
+          "target": 4,
+          "text": null,
+          "reason": "Submit the form to test if fields clear after successful submission",
+          "expectation": "Form fields (Name, Email, Message) should be empty after submission",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Sorry, your message could not be sent. Please try again late\" | http: 404 http://127.0.0.1:55725/test-apps/contact/api/send-message | console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "ok": true,
+          "sig": "click|4|null",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 5,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Submission failed with 404, cannot verify successful submission behavior",
+          "expectation": "Fields would be cleared after a successful send",
+          "verdict": "COULD_NOT_TEST",
+          "evidence": "Error message displayed and 404 response; fields remain filled",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 26239,
+      "stopReason": "done"
+    },
+    {
+      "id": "R4",
+      "title": "Send button triggers server request",
+      "verify": "When all fields are filled and the button is clicked, the tester should observe that a request is sent to the server (e.g., network tab shows a POST request)",
+      "verdict": "COULD_NOT_TEST",
+      "evidence": "No network activity observable through UI",
+      "steps": [
+        {
+          "n": 1,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Cannot observe network tab via UI test",
+          "expectation": "A POST request should appear in network tab after clicking Send message",
+          "verdict": "COULD_NOT_TEST",
+          "evidence": "No network activity observable through UI",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 3908,
+      "stopReason": "done"
+    }
+  ],
+  "ruleFindings": [
+    {
+      "rule": "http_error",
+      "detail": "HTTP 404 http://127.0.0.1:55725/test-apps/contact/api/send-message",
+      "severity": "medium",
+      "where": "while testing R2",
+      "count": 2
+    }
+  ],
+  "error": null,
+  "durationMs": 52431,
+  "llm": {
+    "calls": 14,
+    "tokens": 9876,
+    "retriesBadJson": 0,
+    "fallbacks": 0,
+    "pacingWaitMs": 29544,
+    "byProvider": {
+      "groq:openai/gpt-oss-120b": 5,
+      "groq:qwen/qwen3.8-27b": 9
+    }
+  }
+}

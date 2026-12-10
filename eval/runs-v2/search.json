@@ -1,0 +1,238 @@
+{
+  "url": "http://127.0.0.1:55725/test-apps/search/",
+  "prompt": "Build a book search page listing 12 books (title and author). A search box filters the list as you type, matching the title or the author, and the search must be case-insensitive (typing \"tolkien\" finds J.R.R. Tolkien). Show \"Showing X of 12 books\" and, when nothing matches, \"No books found\".",
+  "status": "done",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Display initial book list",
+      "verify": "Open the page and verify that 12 books with their titles and authors are shown"
+    },
+    {
+      "id": "R2",
+      "title": "Search filters list case‑insensitively",
+      "verify": "Type a lowercase author name (e.g., “tolkien”) into the search box and confirm that only books by J.R.R. Tolkien remain visible"
+    },
+    {
+      "id": "R3",
+      "title": "Search matches title or author",
+      "verify": "Enter a word that appears in a book title (e.g., “ring”) and check that books whose titles contain that word are displayed, regardless of author"
+    },
+    {
+      "id": "R4",
+      "title": "Result count display",
+      "verify": "Observe the text “Showing X of 12 books” updates to reflect the number of visible books after each search"
+    },
+    {
+      "id": "R5",
+      "title": "No results message",
+      "verify": "Enter a query that matches no books and verify that the list is empty and the message “No books found” is shown"
+    }
+  ],
+  "results": [
+    {
+      "id": "R1",
+      "title": "Display initial book list",
+      "verify": "Open the page and verify that 12 books with their titles and authors are shown",
+      "verdict": "PASS",
+      "evidence": "Showing 12 of 12 books and list of 12 titles with authors is visible",
+      "steps": [
+        {
+          "n": 1,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Requirement is to verify that 12 books with titles and authors are shown",
+          "expectation": "Page should display 12 books listed with titles and authors",
+          "verdict": "PASS",
+          "evidence": "Showing 12 of 12 books and list of 12 titles with authors is visible",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 1691,
+      "stopReason": "done"
+    },
+    {
+      "id": "R2",
+      "title": "Search filters list case‑insensitively",
+      "verify": "Type a lowercase author name (e.g., “tolkien”) into the search box and confirm that only books by J.R.R. Tolkien remain visible",
+      "verdict": "FAIL",
+      "evidence": "After typing 'tolkien', the page shows 'No books found' and no book entries are displayed",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "tolkien",
+          "reason": "Enter lowercase author name to filter books",
+          "expectation": "Only J.R.R. Tolkien books remain visible (The Hobbit, The Silmarillion)",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"No books found\" | text disappeared: \"Showing 12 of 12 books\", \"The Hobbit — J.R.R. Tolkien\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\" | elements now: textbox(search) \"Search books\" value=\"tolkien\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|tolkien",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Typed lowercase author name but no Tolkien books displayed, only 'No books found' message",
+          "expectation": "Only Tolkien books should be visible",
+          "verdict": "FAIL",
+          "evidence": "After typing 'tolkien', the page shows 'No books found' and no book entries are displayed",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 4434,
+      "stopReason": "done"
+    },
+    {
+      "id": "R3",
+      "title": "Search matches title or author",
+      "verify": "Enter a word that appears in a book title (e.g., “ring”) and check that books whose titles contain that word are displayed, regardless of author",
+      "verdict": "FAIL",
+      "evidence": "After typing 'ring', the page still shows 'No books found' and no book entries appear",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "the",
+          "reason": "Enter a word present in multiple titles to verify filter by title only",
+          "expectation": "List updates to show only books whose titles contain \"the\" (e.g., The Hobbit, The Silmarillion) and author filter ignored",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"No books found\" | text disappeared: \"Showing 12 of 12 books\", \"The Hobbit — J.R.R. Tolkien\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\" | elements now: textbox(search) \"Search books\" value=\"the\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|the",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 2,
+          "action": "type",
+          "target": 1,
+          "text": "ring",
+          "reason": "Search for a word that appears in a title to see matching books",
+          "expectation": "List updates to show books with 'ring' in title, e.g., 'The Lord of the Rings'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "elements now: textbox(search) \"Search books\" value=\"ring\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" value=\"the\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|ring",
+          "model": "groq:openai/gpt-oss-120b"
+        },
+        {
+          "n": 3,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "Typed 'ring' into search box expecting books with 'ring' in title to appear",
+          "expectation": "List updates to show matching books (e.g., The Lord of the Rings) and 'No books found' disappears",
+          "verdict": "FAIL",
+          "evidence": "After typing 'ring', the page still shows 'No books found' and no book entries appear",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:openai/gpt-oss-120b"
+        }
+      ],
+      "durationMs": 7168,
+      "stopReason": "done"
+    },
+    {
+      "id": "R4",
+      "title": "Result count display",
+      "verify": "Observe the text “Showing X of 12 books” updates to reflect the number of visible books after each search",
+      "verdict": "PASS",
+      "evidence": "After typing 'Tolkien', the visible text changed from 'Showing 12 of 12 books' to 'Showing 2 of 12 books', and only 'The Hobbit — J.R.R. Tolkien' and 'The Silmarillion — J.R.R. Tolkien' remain in the list.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Tolkien",
+          "reason": "Search for a specific author to filter the book list and check if the counter updates",
+          "expectation": "The list should filter to only Tolkien books and the counter should update to 'Showing 2 of 12 books'",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"Showing 2 of 12 books\" | text disappeared: \"Showing 12 of 12 books\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\", \"Emma — Jane Austen\" | elements now: textbox(search) \"Search books\" value=\"Tolkien\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|Tolkien",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The counter updated from 'Showing 12 of 12 books' to 'Showing 2 of 12 books' after searching for 'Tolkien', and only 2 Tolkien books are visible. This confirms the requirement works.",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After typing 'Tolkien', the visible text changed from 'Showing 12 of 12 books' to 'Showing 2 of 12 books', and only 'The Hobbit — J.R.R. Tolkien' and 'The Silmarillion — J.R.R. Tolkien' remain in the list.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 2330,
+      "stopReason": "done"
+    },
+    {
+      "id": "R5",
+      "title": "No results message",
+      "verify": "Enter a query that matches no books and verify that the list is empty and the message “No books found” is shown",
+      "verdict": "PASS",
+      "evidence": "After typing 'Zzqqxx Nonexistent Book 99999' in the search box, the visible text shows 'No books found' and all previously listed books (e.g., 'The Hobbit', 'Dune', etc.) are gone, confirming the list is empty and the correct message is shown.",
+      "steps": [
+        {
+          "n": 1,
+          "action": "type",
+          "target": 1,
+          "text": "Zzqqxx Nonexistent Book 99999",
+          "reason": "Enter a query that should match no books to test the empty state",
+          "expectation": "The book list becomes empty and a 'No books found' message is displayed",
+          "verdict": null,
+          "evidence": null,
+          "observed": "text appeared: \"No books found\" | text disappeared: \"Showing 12 of 12 books\", \"The Hobbit — J.R.R. Tolkien\", \"Dune — Frank Herbert\", \"Pride and Prejudice — Jane Austen\", \"1984 — George Orwell\", \"Animal Farm — George Orwell\" | elements now: textbox(search) \"Search books\" value=\"Zzqqxx Nonexistent Book 99999\" placeholder=\"Search by title or author\" | elements gone: textbox(search) \"Search books\" placeholder=\"Search by title or author\"",
+          "ok": true,
+          "sig": "type|1|Zzqqxx Nonexistent Book 99999",
+          "model": "groq:qwen/qwen3.8-27b"
+        },
+        {
+          "n": 2,
+          "action": "done",
+          "target": null,
+          "text": null,
+          "reason": "The search for a non-existent book resulted in an empty list and the message 'No books found' is displayed, matching the requirement.",
+          "expectation": "",
+          "verdict": "PASS",
+          "evidence": "After typing 'Zzqqxx Nonexistent Book 99999' in the search box, the visible text shows 'No books found' and all previously listed books (e.g., 'The Hobbit', 'Dune', etc.) are gone, confirming the list is empty and the correct message is shown.",
+          "observed": "finished",
+          "ok": true,
+          "model": "groq:qwen/qwen3.8-27b"
+        }
+      ],
+      "durationMs": 7120,
+      "stopReason": "done"
+    }
+  ],
+  "ruleFindings": [],
+  "error": null,
+  "durationMs": 27965,
+  "llm": {
+    "calls": 11,
+    "tokens": 8675,
+    "retriesBadJson": 0,
+    "fallbacks": 0,
+    "pacingWaitMs": 9170,
+    "byProvider": {
+      "groq:openai/gpt-oss-120b": 7,
+      "groq:qwen/qwen3.8-27b": 4
+    }
+  }
+}
